@@ -1,0 +1,243 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une entreprise | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .company-edit-page {
+        max-width: 850px;
+        margin: 45px auto;
+        padding: 0 18px;
+    }
+
+    .edit-card {
+        background: rgba(17, 26, 46, .94);
+        border: 1px solid rgba(255,255,255,.09);
+        border-radius: 22px;
+        padding: 35px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+
+    .edit-title {
+        color: #f4f5ff;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .edit-subtitle {
+        color: #9ba8c7;
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        color: #dce2f5;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .form-control {
+        background: #0b1325;
+        border: 1px solid rgba(255,255,255,.12);
+        color: #f4f5ff;
+        border-radius: 11px;
+        padding: 12px 15px;
+    }
+
+    .form-control:focus {
+        background: #0b1325;
+        color: #fff;
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 3px rgba(139,124,255,.15);
+    }
+
+    .form-control::placeholder {
+        color: #71809f;
+    }
+
+    .current-logo {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        background: white;
+        border-radius: 15px;
+        padding: 8px;
+        margin-bottom: 12px;
+    }
+
+    .logo-placeholder {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0b1325;
+        border: 1px dashed rgba(255,255,255,.2);
+        border-radius: 15px;
+        color: #9ba8c7;
+        margin-bottom: 12px;
+        font-size: 30px;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #8b7cff, #6654df);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 12px 22px;
+        font-weight: 600;
+    }
+
+    .btn-save:hover {
+        color: white;
+        opacity: .9;
+    }
+
+    .btn-back {
+        background: rgba(255,255,255,.07);
+        color: #dce2f5;
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 11px;
+        padding: 12px 22px;
+        text-decoration: none;
+    }
+
+    .btn-back:hover {
+        background: rgba(255,255,255,.12);
+        color: white;
+    }
+
+    .form-text {
+        color: #9ba8c7 !important;
+    }
+
+    @media(max-width: 600px) {
+        .edit-card {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="company-edit-page">
+
+    <div class="edit-card">
+
+        <div class="mb-4">
+            <h1 class="edit-title">Modifier l'entreprise</h1>
+            <p class="edit-subtitle">
+                Modifiez les informations de cette entreprise.
+            </p>
+        </div>
+
+        {{ form_start(form, {
+            'attr': {
+                'enctype': 'multipart/form-data'
+            }
+        }) }}
+
+            <div class="mb-3">
+                {{ form_label(form.nom) }}
+                {{ form_widget(form.nom, {
+                    'attr': {
+                        'class': 'form-control',
+                        'placeholder': "Nom de l'entreprise"
+                    }
+                }) }}
+                <div class="text-danger small">
+                    {{ form_errors(form.nom) }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.ville) }}
+                {{ form_widget(form.ville, {
+                    'attr': {
+                        'class': 'form-control',
+                        'placeholder': 'Ville'
+                    }
+                }) }}
+                <div class="text-danger small">
+                    {{ form_errors(form.ville) }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.siteWeb) }}
+                {{ form_widget(form.siteWeb, {
+                    'attr': {
+                        'class': 'form-control',
+                        'placeholder': 'https://www.exemple.com'
+                    }
+                }) }}
+                <div class="text-danger small">
+                    {{ form_errors(form.siteWeb) }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(form.description) }}
+                {{ form_widget(form.description, {
+                    'attr': {
+                        'class': 'form-control',
+                        'rows': 5,
+                        'placeholder': "Description de l'entreprise..."
+                    }
+                }) }}
+                <div class="text-danger small">
+                    {{ form_errors(form.description) }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label d-block">Logo actuel</label>
+
+                {% if entreprise.logo %}
+                    <img
+                        src="{{ asset('uploads/entreprises/' ~ entreprise.logo) }}"
+                        alt="Logo {{ entreprise.nom }}"
+                        class="current-logo"
+                    >
+                {% else %}
+                    <div class="logo-placeholder">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <p class="form-text">Aucun logo enregistré.</p>
+                {% endif %}
+
+                {{ form_label(form.logoFile, 'Remplacer le logo') }}
+                {{ form_widget(form.logoFile, {
+                    'attr': {
+                        'class': 'form-control'
+                    }
+                }) }}
+
+                <div class="form-text">
+                    Facultatif. JPG, PNG ou WEBP, maximum 2 Mo.
+                    Laissez vide pour conserver le logo actuel.
+                </div>
+
+                <div class="text-danger small">
+                    {{ form_errors(form.logoFile) }}
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <button type="submit" class="btn btn-save">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Enregistrer les modifications
+                </button>
+
+                <a href="{{ path('admin_entreprise_index') }}" class="btn-back">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Retour
+                </a>
+            </div>
+
+        {{ form_end(form) }}
+
+    </div>
+</div>
+
+{% endblock %}

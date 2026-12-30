@@ -1,0 +1,303 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des candidatures | Jobs & Stages{% endblock %}
+
+{% block body %}
+<style>
+    .application-page {
+        padding: 40px 0 70px;
+    }
+
+    .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    .page-heading p {
+        color: var(--text-muted);
+        margin-bottom: 0;
+    }
+
+    .application-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .application-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1050px;
+    }
+
+    .application-table th {
+        padding: 17px 15px;
+        color: var(--text-muted);
+        font-size: .78rem;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+    }
+
+    .application-table td {
+        padding: 18px 15px;
+        color: var(--text-main);
+        border-bottom: 1px solid var(--border-color);
+        vertical-align: middle;
+    }
+
+    .application-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .candidate-name {
+        font-weight: 700;
+    }
+
+    .candidate-email {
+        font-size: .82rem;
+        color: var(--text-muted);
+    }
+
+    .offer-name {
+        font-weight: 600;
+        color: var(--secondary);
+    }
+
+    .date-text {
+        color: var(--text-muted);
+        font-size: .88rem;
+        white-space: nowrap;
+    }
+
+    .status-select {
+        background: #0b1426;
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        padding: 9px;
+        font-size: .85rem;
+        width: 145px;
+    }
+
+    .status-select:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, var(--primary), #6554db);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 9px 13px;
+        font-size: .82rem;
+        font-weight: 700;
+    }
+
+    .btn-save:hover {
+        opacity: .88;
+        color: white;
+    }
+
+    .btn-cv {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: rgba(53, 217, 195, .1);
+        border: 1px solid rgba(53, 217, 195, .25);
+        color: var(--secondary);
+        text-decoration: none;
+        font-size: .82rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .btn-cv:hover {
+        background: rgba(53, 217, 195, .2);
+        color: var(--secondary);
+    }
+
+    .motivation-text {
+        color: var(--text-muted);
+        font-size: .85rem;
+        max-width: 220px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+        padding: 65px 20px;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    @media (max-width: 768px) {
+        .page-heading h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<div class="container application-page">
+
+    <div class="page-heading">
+        <div>
+            <h1><i class="bi bi-file-earmark-person me-2"></i>Gestion des candidatures</h1>
+            <p>Consultez les candidatures et gérez leur statut.</p>
+        </div>
+
+        <a href="{{ path('app_admin') }}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left me-2"></i>Retour au dashboard
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <div class="application-card">
+
+        {% if candidatures is not empty %}
+
+            <div class="table-responsive">
+                <table class="application-table">
+
+                    <thead>
+                        <tr>
+                            <th>Candidat</th>
+                            <th>Offre</th>
+                            <th>Date</th>
+                            <th>Lettre de motivation</th>
+                            <th>CV</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for candidature in candidatures %}
+                            <tr>
+                                <td>
+                                    <div class="candidate-name">
+                                        {{ candidature.user.prenom }} {{ candidature.user.nom }}
+                                    </div>
+                                    <div class="candidate-email">
+                                        {{ candidature.user.email }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="offer-name">
+                                        {{ candidature.offre.titre }}
+                                    </div>
+                                    <small class="candidate-email">
+                                        {{ candidature.offre.entreprise.nom }}
+                                    </small>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        {{ candidature.createdAt ? candidature.createdAt|date('d/m/Y') : 'Non renseignée' }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="motivation-text">
+                                        {{ candidature.lettreMotivation|length > 100
+                                            ? candidature.lettreMotivation|slice(0, 100) ~ '...'
+                                            : candidature.lettreMotivation }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {% if candidature.cv %}
+                                        <a href="{{ path('admin_candidature_cv', {id: candidature.id}) }}"
+                                           class="btn-cv">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                            Télécharger
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">Aucun CV</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <form method="post"
+                                          action="{{ path('admin_candidature_statut', {id: candidature.id}) }}">
+
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token('statut' ~ candidature.id) }}">
+
+                                        <select name="statut" class="status-select mb-2">
+                                            <option value="en_attente"
+                                                {{ candidature.statut == 'en_attente' ? 'selected' : '' }}>
+                                                En attente
+                                            </option>
+
+                                            <option value="acceptee"
+                                                {{ candidature.statut == 'acceptee' ? 'selected' : '' }}>
+                                                Acceptée
+                                            </option>
+
+                                            <option value="refusee"
+                                                {{ candidature.statut == 'refusee' ? 'selected' : '' }}>
+                                                Refusée
+                                            </option>
+                                        </select>
+
+                                        <button type="submit" class="btn-save">
+                                            <i class="bi bi-check2 me-1"></i>Enregistrer
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <h4>Aucune candidature pour le moment</h4>
+                <p>Les candidatures déposées par les utilisateurs apparaîtront ici.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

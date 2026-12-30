@@ -1,0 +1,265 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil - Jobs & Stages{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .profile-header {
+        background: linear-gradient(135deg, #151d35, #211d42);
+        border: 1px solid rgba(139, 124, 255, 0.2);
+        border-radius: 22px;
+        padding: 35px;
+        margin-bottom: 30px;
+    }
+
+    .profile-avatar {
+        width: 85px;
+        height: 85px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, #8b7cff, #35d9c3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.3rem;
+        color: white;
+        box-shadow: 0 8px 25px rgba(139,124,255,.25);
+    }
+
+    .profile-card {
+        background: rgba(17, 26, 46, 0.85);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 30px;
+    }
+
+    .profile-card h4 {
+        color: #f4f5ff;
+        font-weight: 700;
+    }
+
+    .profile-card label {
+        color: #c4c9df;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .profile-card .form-control {
+        background: #0c1427;
+        border: 1px solid rgba(255,255,255,.12);
+        color: #f4f5ff;
+        border-radius: 11px;
+        padding: 13px 15px;
+    }
+
+    .profile-card .form-control:focus {
+        background: #0c1427;
+        color: white;
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 3px rgba(139,124,255,.15);
+    }
+
+    .profile-card .form-control::placeholder {
+        color: #7e89a8;
+    }
+
+    .profile-card .invalid-feedback,
+    .profile-card .form-error-message {
+        color: #ff8585;
+    }
+
+    .profile-info {
+        color: #9ba8c7;
+        font-size: .92rem;
+    }
+
+    .btn-profile {
+        background: linear-gradient(135deg, #8b7cff, #6755df);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 13px 25px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .btn-profile:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(139,124,255,.3);
+    }
+
+    .profile-icon {
+        color: #8b7cff;
+        font-size: 1.2rem;
+    }
+
+    /* Sécurité du compte */
+    .security-card {
+        background: rgba(17, 26, 46, 0.85);
+        border: 1px solid rgba(53,217,195,.16);
+        border-radius: 20px;
+        padding: 25px 30px;
+        margin-top: 22px;
+    }
+
+    .security-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: rgba(53,217,195,.1);
+        color: #35d9c3;
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    .btn-security {
+        background: rgba(53,217,195,.1);
+        color: #35d9c3;
+        border: 1px solid rgba(53,217,195,.25);
+        border-radius: 11px;
+        padding: 11px 18px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .btn-security:hover {
+        background: #35d9c3;
+        color: #08121e;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+
+<div class="profile-header">
+    <div class="d-flex flex-column flex-md-row align-items-center gap-4">
+
+        <div class="profile-avatar">
+            <i class="bi bi-person-fill"></i>
+        </div>
+
+        <div class="text-center text-md-start">
+            <span class="text-uppercase small"
+                  style="color:#35d9c3; letter-spacing:2px;">
+                Espace personnel
+            </span>
+
+            <h1 class="fw-bold mt-2 mb-2">
+                Mon <span class="gradient-text">profil</span>
+            </h1>
+
+            <p class="mb-0" style="color:#9ba8c7;">
+                Gérez vos informations personnelles et gardez votre compte à jour.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        {# Informations personnelles #}
+        <div class="profile-card">
+
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <i class="bi bi-person-vcard profile-icon"></i>
+                <div>
+                    <h4 class="mb-1">Informations personnelles</h4>
+                    <p class="profile-info mb-0">
+                        Modifiez les informations associées à votre compte.
+                    </p>
+                </div>
+            </div>
+
+            {{ form_start(profileForm) }}
+
+                <div class="mb-4">
+                    {{ form_label(profileForm.nom) }}
+                    {{ form_widget(profileForm.nom) }}
+                    {{ form_errors(profileForm.nom) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(profileForm.prenom) }}
+                    {{ form_widget(profileForm.prenom) }}
+                    {{ form_errors(profileForm.prenom) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(profileForm.email) }}
+                    {{ form_widget(profileForm.email) }}
+                    {{ form_errors(profileForm.email) }}
+                </div>
+
+                {{ form_rest(profileForm) }}
+
+                <hr style="border-color:rgba(255,255,255,.1);">
+
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+
+                    <span class="profile-info">
+                        <i class="bi bi-shield-check me-1"></i>
+                        Vos informations restent confidentielles.
+                    </span>
+
+                    <button type="submit" class="btn btn-profile">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Enregistrer les modifications
+                    </button>
+
+                </div>
+
+            {{ form_end(profileForm, {'render_rest': false}) }}
+
+        </div>
+
+        {# Sécurité du compte #}
+        <div class="security-card">
+
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="security-icon">
+                        <i class="bi bi-shield-lock"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="text-white fw-bold mb-1">
+                            Sécurité du compte
+                        </h5>
+
+                        <p class="profile-info mb-0">
+                            Modifiez votre mot de passe pour protéger votre compte.
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="{{ path('app_profile_password') }}" class="btn-security">
+                    <i class="bi bi-key me-2"></i>
+                    Changer le mot de passe
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="/" class="text-decoration-none"
+               style="color:#9ba8c7;">
+                <i class="bi bi-arrow-left me-1"></i>
+                Retour à l'accueil
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,346 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des catégories | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .category-page {
+        padding-top: 45px;
+        padding-bottom: 60px;
+    }
+
+    .category-header {
+        background: linear-gradient(135deg, #151d35, #211d42);
+        border: 1px solid rgba(139, 124, 255, 0.2);
+        border-radius: 22px;
+        padding: 30px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .category-header::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        background: rgba(139, 124, 255, 0.12);
+        filter: blur(65px);
+        border-radius: 50%;
+        right: -50px;
+        top: -100px;
+    }
+
+    .category-header h1 {
+        color: #f4f5ff;
+        font-weight: 800;
+        position: relative;
+        z-index: 1;
+    }
+
+    .category-header p {
+        color: #9ba8c7;
+        margin-bottom: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .category-icon {
+        width: 52px;
+        height: 52px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: rgba(139, 124, 255, 0.15);
+        color: #a99dff;
+        font-size: 23px;
+        margin-right: 15px;
+        border: 1px solid rgba(139, 124, 255, 0.2);
+    }
+
+    .btn-add-category {
+        background: linear-gradient(135deg, #8b7cff, #6554df);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 19px;
+        font-weight: 600;
+        position: relative;
+        z-index: 2;
+        transition: 0.25s;
+        box-shadow: 0 5px 20px rgba(139, 124, 255, 0.2);
+    }
+
+    .btn-add-category:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(139, 124, 255, 0.35);
+    }
+
+    .category-card {
+        background: rgba(17, 26, 46, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .category-card-title {
+        color: #f4f5ff;
+        font-weight: 700;
+    }
+
+    .category-count {
+        color: #35d9c3;
+        background: rgba(53, 217, 195, 0.1);
+        border: 1px solid rgba(53, 217, 195, 0.2);
+        border-radius: 20px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .category-table {
+    margin-bottom: 0;
+    color: #f4f5ff;
+    background: transparent;
+    --bs-table-bg: transparent;
+    --bs-table-color: #f4f5ff;
+    --bs-table-hover-bg: transparent;
+    --bs-table-hover-color: #ffffff;
+    border-collapse: separate;
+    border-spacing: 0 9px;
+}
+
+    .category-table thead th {
+        color: #9ba8c7;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+        border: none;
+        padding: 14px 18px;
+        background: transparent;
+    }
+
+    .category-table tbody tr {
+        background: rgba(255, 255, 255, 0.025);
+        transition: 0.25s;
+    }
+
+    .category-table tbody tr:hover {
+        background: rgba(139, 124, 255, 0.09);
+        transform: translateY(-2px);
+    }
+
+    .category-table tbody td {
+    border: none;
+    padding: 17px 18px;
+    vertical-align: middle;
+    color: #f4f5ff !important;
+    background-color: #17233b !important;
+}
+
+    .category-table tbody td:first-child {
+        border-radius: 12px 0 0 12px;
+    }
+
+    .category-table tbody td:last-child {
+        border-radius: 0 12px 12px 0;
+    }
+
+    .category-id {
+        color: #9ba8c7;
+        font-weight: 600;
+    }
+
+    .category-name {
+    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 15px;
+}
+
+    .category-name-icon {
+        color: #35d9c3;
+        margin-right: 10px;
+    }
+
+    .btn-edit-category,
+    .btn-delete-category {
+        border-radius: 9px;
+        padding: 8px 13px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s;
+    }
+
+    .btn-edit-category {
+        background: rgba(139, 124, 255, 0.12);
+        border: 1px solid rgba(139, 124, 255, 0.3);
+        color: #b5aaff;
+    }
+
+    .btn-edit-category:hover {
+        background: #8b7cff;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-delete-category {
+        background: rgba(255, 91, 110, 0.09);
+        border: 1px solid rgba(255, 91, 110, 0.25);
+        color: #ff8290;
+    }
+
+    .btn-delete-category:hover {
+        background: #e94d64;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .category-empty {
+        color: #9ba8c7;
+        padding: 45px 15px !important;
+    }
+
+    .category-empty i {
+        display: block;
+        font-size: 35px;
+        color: #8b7cff;
+        margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .category-header {
+            padding: 22px;
+        }
+
+        .category-header .header-content {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 20px;
+        }
+
+        .category-card {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="container category-page">
+
+    {# En-tête #}
+    <div class="category-header">
+        <div class="d-flex justify-content-between align-items-center header-content">
+
+            <div class="d-flex align-items-center">
+                <div class="category-icon">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                </div>
+
+                <div>
+                    <h1 class="h2 mb-2">Gestion des catégories</h1>
+                    <p>Organisez et gérez les domaines des offres d'emploi.</p>
+                </div>
+            </div>
+
+            <a href="{{ path('admin_categorie_new') }}"
+               class="btn btn-add-category">
+                <i class="bi bi-plus-lg me-2"></i>
+                Ajouter une catégorie
+            </a>
+
+        </div>
+    </div>
+
+    {# Tableau des catégories #}
+    <div class="category-card">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h5 class="category-card-title mb-0">
+                <i class="bi bi-list-ul me-2" style="color:#8b7cff;"></i>
+                Liste des catégories
+            </h5>
+
+            <span class="category-count">
+                {{ categories|length }} catégorie(s)
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table category-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">ID</th>
+                        <th>Nom de la catégorie</th>
+                        <th style="width: 28%;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for categorie in categories %}
+
+                        <tr>
+                            <td>
+                                <span class="category-id">#{{ categorie.id }}</span>
+                            </td>
+
+                            <td>
+                                <span class="category-name">
+                                    <i class="bi bi-bookmark-star category-name-icon"></i>
+                                    {{ categorie.nom }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2 flex-wrap">
+
+                                    <a href="{{ path('admin_categorie_edit', {'id': categorie.id}) }}"
+                                       class="btn btn-edit-category">
+                                        <i class="bi bi-pencil-square me-1"></i>
+                                        Modifier
+                                    </a>
+
+                                    <form method="post"
+                                          action="{{ path('admin_categorie_delete', {'id': categorie.id}) }}"
+                                          onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
+
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token('delete' ~ categorie.id) }}">
+
+                                        <button class="btn btn-delete-category" type="submit">
+                                            <i class="bi bi-trash3 me-1"></i>
+                                            Supprimer
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="3" class="text-center category-empty">
+                                <i class="bi bi-folder2-open"></i>
+                                Aucune catégorie enregistrée pour le moment.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

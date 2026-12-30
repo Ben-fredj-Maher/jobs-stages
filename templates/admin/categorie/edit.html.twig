@@ -1,0 +1,39 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une catégorie{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">Modifier une catégorie</h1>
+        <p class="text-secondary">
+            Modifiez les informations de la catégorie.
+        </p>
+    </div>
+
+    <div class="card p-4">
+        {{ form_start(form) }}
+
+            {{ form_row(form.nom) }}
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-warning">
+                    <i class="bi bi-pencil-square me-2"></i>
+                    Enregistrer les modifications
+                </button>
+
+                <a href="{{ path('admin_categorie_index') }}"
+                   class="btn btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        {{ form_end(form) }}
+    </div>
+
+</div>
+
+{% endblock %}

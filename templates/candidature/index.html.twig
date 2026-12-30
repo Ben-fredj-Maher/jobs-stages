@@ -1,0 +1,416 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes candidatures | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .applications-page {
+        padding: 55px 0 80px;
+        min-height: 75vh;
+    }
+
+    .applications-header {
+        background: linear-gradient(135deg, #151d35, #211d42);
+        border: 1px solid rgba(139, 124, 255, .2);
+        border-radius: 24px;
+        padding: 35px;
+        margin-bottom: 35px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .applications-header h1 {
+        color: #f4f5ff;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .applications-header p {
+        color: #9ba8c7;
+        margin-bottom: 0;
+    }
+
+    .header-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: rgba(139, 124, 255, .15);
+        color: #a99cff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .application-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 22px;
+        transition: .3s ease;
+    }
+
+    .application-card:hover {
+        border-color: rgba(139,124,255,.4);
+        transform: translateY(-3px);
+    }
+
+    .application-title {
+        color: #f4f5ff;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .company-name {
+        color: #9ba8c7;
+        margin-bottom: 18px;
+    }
+
+    .application-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        color: #9ba8c7;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .application-info i {
+        color: #8b7cff;
+        margin-right: 6px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .3px;
+    }
+
+    .status-pending {
+        background: rgba(255, 193, 7, .12);
+        color: #ffc857;
+        border: 1px solid rgba(255,193,7,.2);
+    }
+
+    .status-accepted {
+        background: rgba(53, 217, 195, .12);
+        color: #35d9c3;
+        border: 1px solid rgba(53,217,195,.2);
+    }
+
+    .status-refused {
+        background: rgba(255, 92, 117, .12);
+        color: #ff7188;
+        border: 1px solid rgba(255,92,117,.2);
+    }
+
+    .motivation-box {
+        background: rgba(255,255,255,.025);
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .motivation-box h6 {
+        color: #a99cff;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .motivation-box p {
+        color: #9ba8c7;
+        margin-bottom: 0;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+
+    .btn-offer {
+        display: inline-block;
+        text-decoration: none;
+        background: rgba(139,124,255,.13);
+        border: 1px solid rgba(139,124,255,.3);
+        color: #b4aaff;
+        padding: 10px 17px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .btn-offer:hover {
+        background: #8b7cff;
+        color: white;
+    }
+
+    .btn-cancel {
+        background: rgba(255,92,117,.1);
+        border: 1px solid rgba(255,92,117,.3);
+        color: #ff7188;
+        padding: 10px 17px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .btn-cancel:hover {
+        background: #ff5c75;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 22px;
+        padding: 55px 25px;
+    }
+
+    .empty-state i {
+        font-size: 55px;
+        color: #8b7cff;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+        color: #f4f5ff;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .empty-state p {
+        color: #9ba8c7;
+        margin-bottom: 25px;
+    }
+
+    .btn-explore {
+        display: inline-block;
+        text-decoration: none;
+        background: linear-gradient(135deg, #8b7cff, #6655df);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .btn-explore:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139,124,255,.25);
+    }
+
+    @media (max-width: 576px) {
+        .applications-header {
+            padding: 25px;
+        }
+
+        .application-card {
+            padding: 20px;
+        }
+
+        .application-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .application-actions a,
+        .application-actions button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container applications-page">
+
+    <div class="applications-header">
+        <div class="header-icon">
+            <i class="bi bi-file-earmark-person"></i>
+        </div>
+
+        <h1>Mes candidatures</h1>
+
+        <p>
+            Retrouvez toutes vos candidatures et suivez leur évolution.
+        </p>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle me-2"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% if candidatures is not empty %}
+
+        <div class="row">
+            <div class="col-12">
+
+                {% for candidature in candidatures %}
+
+                    <div class="application-card">
+
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+                            <div>
+                                <h3 class="application-title">
+                                    {{ candidature.offre.titre }}
+                                </h3>
+
+                                <p class="company-name">
+                                    <i class="bi bi-building me-2"></i>
+                                    {{ candidature.offre.entreprise.nom }}
+                                </p>
+                            </div>
+
+                            <div>
+                                {% if candidature.statut == 'en_attente' %}
+                                    <span class="status-badge status-pending">
+                                        <i class="bi bi-hourglass-split me-1"></i>
+                                        En attente
+                                    </span>
+
+                                {% elseif candidature.statut == 'acceptee' %}
+                                    <span class="status-badge status-accepted">
+                                        <i class="bi bi-check-circle me-1"></i>
+                                        Acceptée
+                                    </span>
+
+                                {% elseif candidature.statut == 'refusee' %}
+                                    <span class="status-badge status-refused">
+                                        <i class="bi bi-x-circle me-1"></i>
+                                        Refusée
+                                    </span>
+
+                                {% else %}
+                                    <span class="status-badge status-pending">
+                                        {{ candidature.statut }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                        <div class="application-info">
+
+                            <span>
+                                <i class="bi bi-calendar3"></i>
+                                Candidature envoyée le
+                                {{ candidature.createdAt|date('d/m/Y') }}
+                            </span>
+
+                            <span>
+                                <i class="bi bi-geo-alt"></i>
+                                {{ candidature.offre.ville }}
+                            </span>
+
+                            <span>
+                                <i class="bi bi-briefcase"></i>
+                                {{ candidature.offre.type }}
+                            </span>
+
+                            <span>
+                                <i class="bi bi-file-earmark-pdf"></i>
+                                CV transmis
+                            </span>
+
+                        </div>
+
+                        <div class="motivation-box">
+                            <h6>
+                                <i class="bi bi-chat-left-text me-2"></i>
+                                Ma lettre de motivation
+                            </h6>
+
+                            <p>{{ candidature.lettreMotivation }}</p>
+                        </div>
+
+                        <div class="application-actions d-flex flex-wrap gap-2">
+
+                            <a
+                                href="{{ path('app_offre_show', {id: candidature.offre.id}) }}"
+                                class="btn-offer"
+                            >
+                                <i class="bi bi-eye me-1"></i>
+                                Voir l'offre
+                            </a>
+
+                            {% if candidature.statut == 'en_attente' %}
+
+                                <form
+                                    method="post"
+                                    action="{{ path('app_candidature_cancel', {id: candidature.id}) }}"
+                                    onsubmit="return confirm('Voulez-vous vraiment annuler cette candidature ?');"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token('annuler' ~ candidature.id) }}"
+                                    >
+
+                                    <button type="submit" class="btn-cancel">
+                                        <i class="bi bi-x-circle me-1"></i>
+                                        Annuler ma candidature
+                                    </button>
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <i class="bi bi-folder2-open"></i>
+
+            <h3>Aucune candidature pour le moment</h3>
+
+            <p>
+                Vous n'avez pas encore postulé à une offre.
+                Découvrez les opportunités disponibles !
+            </p>
+
+            <a href="{{ path('app_offre_index') }}" class="btn-explore">
+                <i class="bi bi-search me-2"></i>
+                Explorer les offres
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

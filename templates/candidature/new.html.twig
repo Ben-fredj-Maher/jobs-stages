@@ -1,0 +1,224 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Postuler | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .application-page {
+        padding: 55px 0 80px;
+    }
+
+    .application-card {
+        max-width: 850px;
+        margin: auto;
+        padding: 35px;
+        background: #111a2e;
+        border: 1px solid rgba(139, 124, 255, .2);
+        border-radius: 22px;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, .2);
+    }
+
+    .application-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .application-header span {
+        color: #35d9c3;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .application-header h1 {
+        color: #f4f5ff;
+        font-size: 32px;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .application-header p {
+        color: #9ba8c7;
+    }
+
+    .offer-summary {
+        padding: 18px;
+        background: rgba(139, 124, 255, .09);
+        border: 1px solid rgba(139, 124, 255, .18);
+        border-radius: 14px;
+        margin-bottom: 30px;
+    }
+
+    .offer-summary h3 {
+        color: #f4f5ff;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .offer-summary p {
+        color: #35d9c3;
+        margin: 0;
+    }
+
+    .form-label {
+        color: #f4f5ff;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .form-control {
+        background: #0b1325;
+        color: #f4f5ff;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 11px;
+        padding: 13px;
+    }
+
+    .form-control:focus {
+        background: #0b1325;
+        color: #f4f5ff;
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 .2rem rgba(139,124,255,.15);
+    }
+
+    .form-control::placeholder {
+        color: #74819f;
+    }
+
+    input[type="file"]::file-selector-button {
+        background: #7865f5;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 7px;
+        margin-right: 12px;
+    }
+
+    .form-help {
+        color: #9ba8c7;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .btn-submit {
+        border: none;
+        color: white;
+        background: linear-gradient(135deg, #7865f5, #5544c8);
+        padding: 13px 25px;
+        border-radius: 11px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(120,101,245,.3);
+    }
+
+    .btn-cancel {
+        color: #9ba8c7;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-cancel:hover {
+        color: #35d9c3;
+    }
+
+    .form-errors {
+        color: #ff7b8b;
+        font-size: 13px;
+        margin-top: 6px;
+    }
+</style>
+
+<div class="container application-page">
+
+    <div class="application-card">
+
+        <div class="application-header">
+            <span>Votre prochaine opportunité</span>
+            <h1>Déposer ma candidature</h1>
+            <p>Complétez les informations ci-dessous pour postuler.</p>
+        </div>
+
+        <div class="offer-summary">
+            <h3>
+                <i class="bi bi-briefcase"></i>
+                {{ offre.titre }}
+            </h3>
+            <p>
+                <i class="bi bi-building"></i>
+                {{ offre.entreprise.nom }}
+                ·
+                <i class="bi bi-geo-alt"></i>
+                {{ offre.ville }}
+            </p>
+        </div>
+
+        {{ form_start(form, {
+            attr: {
+                enctype: 'multipart/form-data'
+            }
+        }) }}
+
+            <div class="mb-4">
+                {{ form_label(form.cvFile) }}
+
+                {{ form_widget(form.cvFile, {
+                    attr: {
+                        class: 'form-control'
+                    }
+                }) }}
+
+                <div class="form-help">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    Format accepté : PDF. Taille maximale : 2 Mo.
+                </div>
+
+                <div class="form-errors">
+                    {{ form_errors(form.cvFile) }}
+                </div>
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(form.lettreMotivation) }}
+
+                {{ form_widget(form.lettreMotivation, {
+                    attr: {
+                        class: 'form-control'
+                    }
+                }) }}
+
+                <div class="form-errors">
+                    {{ form_errors(form.lettreMotivation) }}
+                </div>
+            </div>
+
+            {{ form_rest(form) }}
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+
+                <a href="{{ path('app_offre_show', {id: offre.id}) }}"
+                   class="btn-cancel">
+                    <i class="bi bi-arrow-left"></i>
+                    Annuler
+                </a>
+
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-send"></i>
+                    Envoyer ma candidature
+                </button>
+
+            </div>
+
+        {{ form_end(form) }}
+
+    </div>
+
+</div>
+
+{% endblock %}

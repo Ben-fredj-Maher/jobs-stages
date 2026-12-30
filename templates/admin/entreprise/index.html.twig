@@ -1,0 +1,439 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des entreprises | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .company-page {
+        padding-top: 45px;
+        padding-bottom: 50px;
+    }
+
+    .company-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .company-header h1 {
+        color: #fff;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .company-header p {
+        color: #9ba8c7;
+        margin: 0;
+    }
+
+    .company-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(139,124,255,.15);
+        color: #a99dff;
+        font-size: 23px;
+        margin-right: 12px;
+    }
+
+    .btn-add-company {
+        background: linear-gradient(135deg,#8b7cff,#6754e8);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        padding: 12px 19px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .btn-add-company:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(139,124,255,.25);
+    }
+
+    .company-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.15);
+    }
+
+    .company-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .company-card-header h3 {
+        color: #fff;
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .company-count {
+        background: rgba(53,217,195,.12);
+        color: #35d9c3;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .company-table {
+        width: 100%;
+        margin-bottom: 0;
+        color: #f4f5ff;
+        background: transparent;
+        --bs-table-bg: transparent;
+        --bs-table-color: #f4f5ff;
+        --bs-table-hover-bg: transparent;
+        --bs-table-hover-color: #fff;
+        border-collapse: separate;
+        border-spacing: 0 9px;
+    }
+
+    .company-table thead th {
+        color: #9ba8c7;
+        border: none;
+        padding: 12px 18px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        background: transparent;
+        white-space: nowrap;
+    }
+
+    .company-table tbody td {
+        border: none;
+        padding: 17px 18px;
+        vertical-align: middle;
+        color: #f4f5ff !important;
+        background-color: #17233b !important;
+    }
+
+    .company-table tbody tr td:first-child {
+        border-radius: 10px 0 0 10px;
+        color: #35d9c3 !important;
+        font-weight: 700;
+    }
+
+    .company-table tbody tr td:last-child {
+        border-radius: 0 10px 10px 0;
+    }
+
+    .company-logo {
+        width: 55px;
+        height: 55px;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 10px;
+        padding: 5px;
+        display: block;
+    }
+
+    .company-no-logo {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #26334d;
+        border-radius: 10px;
+        color: #9ba8c7;
+        font-size: 23px;
+    }
+
+    .company-name {
+        font-weight: 700;
+        color: #fff !important;
+        font-size: 15px;
+    }
+
+    .company-city {
+        color: #c1cbe0 !important;
+    }
+
+    .company-website {
+        color: #8b7cff;
+        text-decoration: none;
+    }
+
+    .company-website:hover {
+        color: #b4aaff;
+        text-decoration: underline;
+    }
+
+    /* Boutons d'action */
+    .company-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .btn-edit-company,
+    .btn-delete-company {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        text-decoration: none;
+        border: 1px solid rgba(255,255,255,.12);
+        cursor: pointer;
+        transition: .2s;
+        font-size: 16px;
+    }
+
+    .btn-edit-company {
+        background: rgba(139,124,255,.15);
+        color: #a99dff;
+    }
+
+    .btn-edit-company:hover {
+        background: #8b7cff;
+        color: white;
+    }
+
+    .btn-delete-company {
+        background: rgba(255,80,100,.12);
+        color: #ff7185;
+    }
+
+    .btn-delete-company:hover {
+        background: #e54860;
+        color: white;
+    }
+
+    .company-empty {
+        text-align: center;
+        padding: 45px 15px;
+        color: #9ba8c7;
+    }
+
+    .company-empty i {
+        font-size: 42px;
+        color: #8b7cff;
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width:768px) {
+        .company-card {
+            padding: 15px;
+        }
+
+        .company-table {
+            min-width: 850px;
+        }
+
+        .company-table-wrapper {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="container company-page">
+
+    {# En-tête de la page #}
+    <div class="company-header">
+
+        <div>
+            <h1>
+                <span class="company-icon">
+                    <i class="bi bi-buildings"></i>
+                </span>
+                Gestion des entreprises
+            </h1>
+
+            <p>Gérez les entreprises partenaires de votre plateforme.</p>
+        </div>
+
+        <a href="{{ path('admin_entreprise_new') }}"
+           class="btn-add-company">
+            <i class="bi bi-plus-circle me-2"></i>
+            Ajouter une entreprise
+        </a>
+
+    </div>
+
+    {# Liste des entreprises #}
+    <div class="company-card">
+
+        <div class="company-card-header">
+            <h3>
+                <i class="bi bi-list-ul me-2" style="color:#35d9c3;"></i>
+                Liste des entreprises
+            </h3>
+
+            <span class="company-count">
+                {{ entreprises|length }} entreprise(s)
+            </span>
+        </div>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('danger') %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% if entreprises is not empty %}
+
+            <div class="company-table-wrapper">
+
+                <table class="table company-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Logo</th>
+                            <th>Nom de l'entreprise</th>
+                            <th>Ville</th>
+                            <th>Site web</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for entreprise in entreprises %}
+
+                            <tr>
+
+                                <td>#{{ entreprise.id }}</td>
+
+                                {# Logo de l'entreprise #}
+                                <td>
+                                    {% if entreprise.logo %}
+                                        <img
+                                            src="{{ asset('uploads/entreprises/' ~ entreprise.logo) }}"
+                                            alt="Logo {{ entreprise.nom }}"
+                                            class="company-logo"
+                                        >
+                                    {% else %}
+                                        <div class="company-no-logo">
+                                            <i class="bi bi-image"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+
+                                {# Nom #}
+                                <td>
+                                    <span class="company-name">
+                                        {{ entreprise.nom }}
+                                    </span>
+                                </td>
+
+                                {# Ville #}
+                                <td>
+                                    <span class="company-city">
+                                        <i class="bi bi-geo-alt me-1"></i>
+                                        {{ entreprise.ville }}
+                                    </span>
+                                </td>
+
+                                {# Site web #}
+                                <td>
+                                    {% if entreprise.siteWeb %}
+                                        <a href="{{ entreprise.siteWeb }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="company-website">
+                                            <i class="bi bi-globe me-1"></i>
+                                            Visiter le site
+                                        </a>
+                                    {% else %}
+                                        <span style="color:#9ba8c7;">
+                                            Non renseigné
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                {# Actions #}
+                                <td>
+                                    <div class="company-actions">
+
+                                        <a href="{{ path('admin_entreprise_edit', {'id': entreprise.id}) }}"
+                                           class="btn-edit-company"
+                                           title="Modifier">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <form method="post"
+                                              action="{{ path('admin_entreprise_delete', {'id': entreprise.id}) }}"
+                                              onsubmit="return confirm('Voulez-vous vraiment supprimer cette entreprise ?');">
+
+                                            <input type="hidden"
+                                                   name="_token"
+                                                   value="{{ csrf_token('delete' ~ entreprise.id) }}">
+
+                                            <button type="submit"
+                                                    class="btn-delete-company"
+                                                    title="Supprimer">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="company-empty">
+
+                <i class="bi bi-buildings"></i>
+
+                <h5 style="color:#fff;">
+                    Aucune entreprise enregistrée
+                </h5>
+
+                <p>
+                    Commencez par ajouter votre première entreprise.
+                </p>
+
+                <a href="{{ path('admin_entreprise_new') }}"
+                   class="btn-add-company d-inline-block mt-2">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Ajouter une entreprise
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

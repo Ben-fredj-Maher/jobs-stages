@@ -1,0 +1,563 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .home-page {
+        overflow: hidden;
+    }
+
+    /* HERO */
+    .hero-section {
+        position: relative;
+        padding: 100px 0 85px;
+        min-height: 570px;
+        display: flex;
+        align-items: center;
+        background:
+            radial-gradient(circle at 80% 35%, rgba(139,124,255,.16), transparent 32%),
+            radial-gradient(circle at 15% 80%, rgba(53,217,195,.09), transparent 30%);
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 16px;
+        border: 1px solid rgba(139,124,255,.3);
+        border-radius: 30px;
+        background: rgba(139,124,255,.09);
+        color: #b9adff;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .hero-title {
+        font-size: clamp(38px, 5vw, 62px);
+        font-weight: 800;
+        line-height: 1.13;
+        letter-spacing: -2px;
+        color: #f4f5ff;
+        margin-bottom: 25px;
+    }
+
+    .hero-title span {
+        background: linear-gradient(90deg, #9b8cff, #35d9c3);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero-description {
+        max-width: 570px;
+        color: #9ba8c7;
+        font-size: 16px;
+        line-height: 1.9;
+        margin-bottom: 30px;
+    }
+
+    .btn-glow {
+        background: linear-gradient(110deg, #8b7cff, #6957e8);
+        border: none;
+        color: white;
+        padding: 14px 25px;
+        border-radius: 11px;
+        font-weight: 700;
+        box-shadow: 0 8px 25px rgba(139,124,255,.25);
+        transition: .3s;
+    }
+
+    .btn-glow:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(139,124,255,.4);
+    }
+
+    .btn-outline-glow {
+        border: 1px solid rgba(139,124,255,.45);
+        color: #c5bcff;
+        padding: 13px 24px;
+        border-radius: 11px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .btn-outline-glow:hover {
+        background: rgba(139,124,255,.12);
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    /* SEARCH */
+    .search-panel {
+        max-width: 780px;
+        margin-top: 38px;
+        padding: 17px;
+        background: rgba(17,26,46,.85);
+        border: 1px solid rgba(139,124,255,.22);
+        border-radius: 18px;
+        box-shadow: 0 15px 45px rgba(0,0,0,.2);
+        backdrop-filter: blur(12px);
+    }
+
+    .home-search-input {
+        min-height: 50px;
+        background: #0b1325;
+        border: 1px solid rgba(255,255,255,.12);
+        color: white;
+        border-radius: 0 10px 10px 0;
+        padding: 13px 15px;
+    }
+
+    .home-search-input:focus {
+        background: #0b1325;
+        color: white;
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 .2rem rgba(139,124,255,.15);
+    }
+
+    .home-search-input::placeholder {
+        color: #8794b4;
+    }
+
+    .search-icon {
+        background: #0b1325;
+        border: 1px solid rgba(255,255,255,.12);
+        color: #8b7cff;
+        padding: 0 17px;
+        border-radius: 10px 0 0 10px;
+    }
+
+    .search-note {
+        color: #8794b4;
+        font-size: 12px;
+        margin-top: 13px;
+        text-align: center;
+    }
+
+    /* HERO VISUAL */
+    .hero-visual {
+        position: relative;
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .orbital {
+        position: relative;
+        width: 310px;
+        height: 310px;
+        border: 1px solid rgba(139,124,255,.25);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+            0 0 70px rgba(139,124,255,.08),
+            inset 0 0 50px rgba(139,124,255,.05);
+    }
+
+    .orbital::before {
+        content: "";
+        position: absolute;
+        width: 225px;
+        height: 225px;
+        border: 1px solid rgba(53,217,195,.25);
+        border-radius: 50%;
+    }
+
+    .orbital::after {
+        content: "";
+        position: absolute;
+        width: 145px;
+        height: 145px;
+        border: 1px solid rgba(139,124,255,.3);
+        border-radius: 50%;
+    }
+
+    .orbital-center {
+        position: relative;
+        z-index: 2;
+        width: 105px;
+        height: 105px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #8b7cff, #35d9c3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 42px;
+        box-shadow: 0 0 45px rgba(139,124,255,.35);
+    }
+
+    .floating-card {
+        position: absolute;
+        z-index: 3;
+        padding: 13px 17px;
+        background: rgba(17,26,46,.95);
+        border: 1px solid rgba(139,124,255,.25);
+        border-radius: 13px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.25);
+        color: #f4f5ff;
+        font-size: 13px;
+    }
+
+    .floating-card i {
+        color: #35d9c3;
+        margin-right: 7px;
+    }
+
+    .floating-one {
+        top: 35px;
+        right: -5px;
+    }
+
+    .floating-two {
+        bottom: 45px;
+        left: -10px;
+    }
+
+    /* SECTIONS */
+    .section-spacing {
+        padding: 75px 0;
+    }
+
+    .section-label {
+        color: #8b7cff;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .section-title {
+        color: #f4f5ff;
+        font-size: clamp(27px, 3vw, 38px);
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .section-description {
+        color: #9ba8c7;
+        max-width: 620px;
+        line-height: 1.8;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        height: 100%;
+        padding: 30px 25px;
+        background: linear-gradient(145deg, #111a2e, #0e1729);
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 19px;
+        transition: .3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-7px);
+        border-color: rgba(139,124,255,.4);
+        box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: rgba(139,124,255,.13);
+        color: #a99cff;
+        font-size: 24px;
+        margin-bottom: 22px;
+    }
+
+    .feature-card h4 {
+        color: #f4f5ff;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #9ba8c7;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* CTA */
+    .cta-section {
+        padding: 55px 30px;
+        border-radius: 25px;
+        text-align: center;
+        background:
+            radial-gradient(circle at 10% 10%, rgba(139,124,255,.2), transparent 35%),
+            linear-gradient(120deg, #151d35, #211d42);
+        border: 1px solid rgba(139,124,255,.2);
+    }
+
+    .cta-section h2 {
+        color: #f4f5ff;
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .cta-section p {
+        color: #aab5d0;
+        margin-bottom: 25px;
+    }
+
+    @media (max-width: 991px) {
+        .hero-section {
+            padding: 65px 0;
+        }
+
+        .hero-visual {
+            margin-top: 45px;
+            min-height: 330px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-title {
+            letter-spacing: -1px;
+        }
+
+        .orbital {
+            width: 260px;
+            height: 260px;
+        }
+
+        .floating-one {
+            right: -5px;
+        }
+
+        .floating-two {
+            left: -5px;
+        }
+
+        .cta-section h2 {
+            font-size: 25px;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    {# HERO SECTION #}
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-7">
+
+                    <div class="hero-badge">
+                        <i class="bi bi-stars"></i>
+                        Votre avenir professionnel commence ici
+                    </div>
+
+                    <h1 class="hero-title">
+                        Votre prochain chapitre
+                        <span>commence maintenant.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Découvrez des offres de stages et d'emplois adaptées
+                        à vos ambitions. Connectez-vous aux entreprises et
+                        trouvez l'opportunité qui fera évoluer votre carrière.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{{ path('app_offre_index') }}" class="btn btn-glow">
+                            Découvrir les offres
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+
+                        <a href="{{ path('app_register') }}" class="btn btn-outline-glow">
+                            Créer un compte
+                            <i class="bi bi-person-plus ms-2"></i>
+                        </a>
+                    </div>
+
+                    {# BARRE DE RECHERCHE FONCTIONNELLE #}
+                    <form method="get"
+                          action="{{ path('app_offre_index') }}"
+                          class="search-panel">
+
+                        <div class="row g-3 align-items-center">
+
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-text search-icon">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+
+                                    <input
+                                        type="search"
+                                        name="q"
+                                        class="form-control home-search-input"
+                                        placeholder="Quel emploi ou stage recherchez-vous ?"
+                                        aria-label="Rechercher une offre"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-glow w-100">
+                                    Explorer
+                                    <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <p class="search-note mb-0">
+                            Recherchez par titre, entreprise, ville ou catégorie.
+                        </p>
+
+                    </form>
+
+                </div>
+
+                {# VISUEL HERO #}
+                <div class="col-lg-5">
+                    <div class="hero-visual">
+
+                        <div class="orbital">
+                            <div class="orbital-center">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+                        </div>
+
+                        <div class="floating-card floating-one">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                            Nouvelles opportunités
+                        </div>
+
+                        <div class="floating-card floating-two">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            Construisez votre avenir
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    {# FEATURES SECTION #}
+    <section class="section-spacing">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <div class="section-label">Pourquoi nous choisir ?</div>
+
+                <h2 class="section-title">
+                    Tout pour réussir votre parcours
+                </h2>
+
+                <p class="section-description">
+                    Une plateforme conçue pour simplifier votre recherche
+                    et vous rapprocher des meilleures opportunités professionnelles.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+
+                        <h4>Recherche intelligente</h4>
+
+                        <p>
+                            Trouvez facilement des offres de stages et d'emplois
+                            grâce à notre recherche par mots-clés.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+
+                        <h4>Entreprises partenaires</h4>
+
+                        <p>
+                            Découvrez différentes entreprises et explorez
+                            les opportunités qu'elles proposent.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-person-check"></i>
+                        </div>
+
+                        <h4>Candidature simplifiée</h4>
+
+                        <p>
+                            Créez votre profil, envoyez votre CV et suivez
+                            l'évolution de vos candidatures facilement.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    {# CTA SECTION #}
+    <section class="section-spacing pt-0">
+        <div class="container">
+
+            <div class="cta-section">
+
+                <div class="section-label">
+                    Votre prochaine opportunité vous attend
+                </div>
+
+                <h2>
+                    Prêt à donner vie à vos ambitions ?
+                </h2>
+
+                <p>
+                    Rejoignez Jobs & Stages et commencez votre recherche dès aujourd'hui.
+                </p>
+
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+
+                    <a href="{{ path('app_offre_index') }}" class="btn btn-glow">
+                        Voir les offres
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="{{ path('app_register') }}" class="btn btn-outline-glow">
+                        Rejoindre la plateforme
+                        <i class="bi bi-person-plus ms-2"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

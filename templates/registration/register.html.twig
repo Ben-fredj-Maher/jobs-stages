@@ -1,0 +1,320 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription | Jobs & Stages{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .register-section {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 590px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                rgba(24, 34, 59, 0.97),
+                rgba(13, 21, 39, 0.97)
+            );
+            border: 1px solid rgba(139, 124, 255, 0.22);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .register-card::before {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: var(--secondary);
+            filter: blur(120px);
+            opacity: 0.10;
+            top: -150px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .register-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            font-size: 27px;
+            color: white;
+            background: linear-gradient(135deg, #8b7cff, #5945cb);
+            box-shadow: 0 8px 30px rgba(139, 124, 255, 0.3);
+        }
+
+        .register-title {
+            color: var(--text-main);
+            text-align: center;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 9px;
+        }
+
+        .register-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .register-label {
+            display: block;
+            color: #dce2f5;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .register-field {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .register-field > i {
+            position: absolute;
+            top: 42px;
+            left: 16px;
+            transform: translateY(-50%);
+            color: #929fc2;
+            font-size: 17px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .register-input {
+            width: 100%;
+            height: 51px;
+            padding: 12px 16px 12px 46px;
+            color: white !important;
+            background: rgba(255, 255, 255, 0.045) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 12px !important;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .register-input::placeholder {
+            color: #7885a5;
+        }
+
+        .register-input:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px rgba(139, 124, 255, 0.12) !important;
+            background: rgba(139, 124, 255, 0.06) !important;
+        }
+
+        .register-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 8px 0 22px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .register-checkbox input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .register-checkbox label {
+            cursor: pointer;
+        }
+
+        .register-submit {
+            width: 100%;
+            min-height: 52px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(110deg, #8b7cff, #6552dc);
+            box-shadow: 0 8px 25px rgba(139, 124, 255, 0.22);
+            transition: 0.3s ease;
+        }
+
+        .register-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(139, 124, 255, 0.4);
+        }
+
+        .register-footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
+        .register-footer a {
+            color: #a99cff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .register-footer a:hover {
+            color: var(--secondary);
+        }
+
+        .register-card .form-error-message,
+        .register-card .invalid-feedback {
+            color: #ff858f;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 576px) {
+            .register-card {
+                padding: 28px 21px;
+            }
+
+            .register-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<section class="register-section">
+    <div class="register-card">
+
+        <div class="register-icon">
+            <i class="bi bi-person-plus"></i>
+        </div>
+
+        <h1 class="register-title">
+            Rejoignez <span class="gradient-text">l'aventure !</span>
+        </h1>
+
+        <p class="register-subtitle">
+            Créez votre compte et ouvrez la porte à de nouvelles opportunités.
+        </p>
+
+        {{ form_errors(registrationForm) }}
+
+        {{ form_start(registrationForm) }}
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="register-field">
+                        {{ form_label(registrationForm.nom, 'Nom', {
+                            label_attr: { class: 'register-label' }
+                        }) }}
+
+                        <i class="bi bi-person"></i>
+
+                        {{ form_widget(registrationForm.nom, {
+                            attr: {
+                                class: 'register-input',
+                                placeholder: 'Votre nom',
+                                autocomplete: 'family-name'
+                            }
+                        }) }}
+
+                        {{ form_errors(registrationForm.nom) }}
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="register-field">
+                        {{ form_label(registrationForm.prenom, 'Prénom', {
+                            label_attr: { class: 'register-label' }
+                        }) }}
+
+                        <i class="bi bi-person-vcard"></i>
+
+                        {{ form_widget(registrationForm.prenom, {
+                            attr: {
+                                class: 'register-input',
+                                placeholder: 'Votre prénom',
+                                autocomplete: 'given-name'
+                            }
+                        }) }}
+
+                        {{ form_errors(registrationForm.prenom) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="register-field">
+                {{ form_label(registrationForm.email, 'Adresse e-mail', {
+                    label_attr: { class: 'register-label' }
+                }) }}
+
+                <i class="bi bi-envelope"></i>
+
+                {{ form_widget(registrationForm.email, {
+                    attr: {
+                        class: 'register-input',
+                        placeholder: 'exemple@email.com',
+                        autocomplete: 'email'
+                    }
+                }) }}
+
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div class="register-field">
+                {{ form_label(registrationForm.plainPassword, 'Mot de passe', {
+                    label_attr: { class: 'register-label' }
+                }) }}
+
+                <i class="bi bi-lock"></i>
+
+                {{ form_widget(registrationForm.plainPassword, {
+                    attr: {
+                        class: 'register-input',
+                        placeholder: 'Minimum 8 caractères',
+                        autocomplete: 'new-password'
+                    }
+                }) }}
+
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="register-checkbox">
+                {{ form_widget(registrationForm.agreeTerms, {
+                    attr: { id: 'agreeTerms' }
+                }) }}
+
+                {{ form_label(registrationForm.agreeTerms,
+                    'J’accepte les conditions d’utilisation.'
+                ) }}
+            </div>
+
+            {{ form_errors(registrationForm.agreeTerms) }}
+
+            <button type="submit" class="register-submit">
+                Créer mon compte
+                <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+
+        {{ form_end(registrationForm) }}
+
+        <div class="register-footer">
+            Vous avez déjà un compte ?
+            <a href="{{ path('app_login') }}">Se connecter</a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,311 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion | Jobs & Stages{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .auth-section {
+            min-height: 68vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 42px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                rgba(24, 34, 59, 0.96),
+                rgba(13, 21, 39, 0.96)
+            );
+            border: 1px solid rgba(139, 124, 255, 0.22);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        .auth-card::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: var(--primary);
+            filter: blur(110px);
+            opacity: 0.15;
+            top: -130px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .auth-icon {
+            width: 66px;
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            border-radius: 20px;
+            font-size: 28px;
+            color: white;
+            background: linear-gradient(135deg, #8b7cff, #5945cb);
+            box-shadow: 0 8px 30px rgba(139, 124, 255, 0.3);
+        }
+
+        .auth-title {
+            color: var(--text-main);
+            font-size: 29px;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .auth-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .auth-label {
+            display: block;
+            color: #dce2f5;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .auth-input-group {
+            position: relative;
+            margin-bottom: 21px;
+        }
+
+        .auth-input-group > i {
+            position: absolute;
+            top: 50%;
+            left: 16px;
+            transform: translateY(-50%);
+            color: #929fc2;
+            font-size: 17px;
+            pointer-events: none;
+        }
+
+        .auth-input {
+            width: 100%;
+            height: 52px;
+            padding: 12px 16px 12px 46px;
+            color: white !important;
+            background: rgba(255, 255, 255, 0.045) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 12px !important;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .auth-input::placeholder {
+            color: #7885a5;
+        }
+
+        .auth-input:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px rgba(139, 124, 255, 0.12) !important;
+            background: rgba(139, 124, 255, 0.06) !important;
+        }
+
+        .auth-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 5px 0 25px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .auth-remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .auth-remember input {
+            accent-color: var(--primary);
+            width: 15px;
+            height: 15px;
+        }
+
+        .auth-submit {
+            width: 100%;
+            min-height: 52px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(110deg, #8b7cff, #6552dc);
+            box-shadow: 0 8px 25px rgba(139, 124, 255, 0.22);
+            transition: 0.3s ease;
+        }
+
+        .auth-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(139, 124, 255, 0.4);
+        }
+
+        .auth-footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
+        .auth-footer a {
+            color: #a99cff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .auth-footer a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #7784a3;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 24px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 30px 22px;
+            }
+
+            .auth-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="auth-icon">
+            <i class="bi bi-stars"></i>
+        </div>
+
+        <h1 class="auth-title">
+            Bon retour <span class="gradient-text">parmi nous !</span>
+        </h1>
+
+        <p class="auth-subtitle">
+            Connectez-vous pour découvrir de nouvelles opportunités.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger py-2 small" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        {% if app.user %}
+            <div class="alert alert-info">
+                Vous êtes connecté en tant que {{ app.user.userIdentifier }}.
+                <a href="{{ logout_path() }}">Déconnexion</a>
+            </div>
+        {% endif %}
+
+        <form method="post">
+
+            <div class="mb-3">
+                <label for="inputEmail" class="auth-label">
+                    Adresse e-mail
+                </label>
+
+                <div class="auth-input-group">
+                    <i class="bi bi-envelope"></i>
+                    <input
+                        type="email"
+                        value="{{ last_username }}"
+                        name="email"
+                        id="inputEmail"
+                        class="auth-input"
+                        placeholder="exemple@email.com"
+                        autocomplete="email"
+                        required
+                        autofocus
+                    >
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="inputPassword" class="auth-label">
+                    Mot de passe
+                </label>
+
+                <div class="auth-input-group">
+                    <i class="bi bi-lock"></i>
+                    <input
+                        type="password"
+                        name="password"
+                        id="inputPassword"
+                        class="auth-input"
+                        placeholder="Entrez votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="auth-options">
+                <label class="auth-remember">
+                    <input type="checkbox" name="_remember_me">
+                    Se souvenir de moi
+                </label>
+            </div>
+
+            <input
+                type="hidden"
+                name="_csrf_token"
+                data-controller="csrf-protection"
+                value="{{ csrf_token('authenticate') }}"
+            >
+
+            <button class="auth-submit" type="submit">
+                Se connecter
+                <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            Nouveau sur la plateforme ?
+        </div>
+
+        <div class="auth-footer">
+            Vous n'avez pas encore de compte ?
+            <a href="{{ path('app_register') }}">Créer un compte</a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

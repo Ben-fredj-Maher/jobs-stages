@@ -1,0 +1,604 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .admin-dashboard { padding: 45px 0 70px; }
+
+    .admin-header {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(120deg, #151d35, #211d42);
+        border: 1px solid rgba(139,124,255,.2);
+        border-radius: 24px;
+        padding: 38px;
+        margin-bottom: 35px;
+    }
+
+    .admin-header::after {
+        content: "";
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        right: -70px;
+        top: -100px;
+        border-radius: 50%;
+        background: rgba(139,124,255,.12);
+    }
+
+    .admin-header h1 {
+        color: #fff;
+        font-weight: 800;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .admin-header p, .section-description {
+        color: #9ba8c7;
+    }
+
+    .admin-label {
+        color: #8b7cff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: .75rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .admin-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(53,217,195,.1);
+        color: #35d9c3;
+        border: 1px solid rgba(53,217,195,.2);
+        border-radius: 30px;
+        padding: 8px 14px;
+        font-size: .8rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #35d9c3;
+    }
+
+    .section-heading {
+        color: #fff;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .section-description { margin-bottom: 25px; }
+
+    /* Cartes statistiques */
+    .stat-card {
+        height: 100%;
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 18px;
+        padding: 24px;
+        transition: .25s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(139,124,255,.4);
+    }
+
+    .stat-label {
+        color: #9ba8c7;
+        font-size: .88rem;
+        margin-bottom: 12px;
+    }
+
+    .stat-number {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .stat-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        font-size: 1.3rem;
+    }
+
+    .purple { color: #a99cff; background: rgba(139,124,255,.15); }
+    .cyan { color: #35d9c3; background: rgba(53,217,195,.12); }
+    .orange { color: #ffbd75; background: rgba(255,189,117,.12); }
+    .pink { color: #ff91c8; background: rgba(255,105,180,.13); }
+
+    .stat-detail {
+        color: #9ba8c7;
+        font-size: .8rem;
+        margin-top: 10px;
+    }
+
+    /* Graphiques */
+    .chart-card {
+        height: 100%;
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 20px;
+        padding: 25px;
+    }
+
+    .chart-title {
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .chart-subtitle {
+        color: #9ba8c7;
+        font-size: .82rem;
+        margin-bottom: 22px;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 290px;
+    }
+
+    /* Modules */
+    .admin-module {
+        display: block;
+        height: 100%;
+        min-height: 245px;
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 20px;
+        padding: 26px;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+    .admin-module:hover {
+        transform: translateY(-7px);
+        border-color: rgba(139,124,255,.45);
+        box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    }
+
+    .module-icon {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        font-size: 1.5rem;
+        margin-bottom: 22px;
+    }
+
+    .icon-purple { color: #a99cff; background: rgba(139,124,255,.15); }
+    .icon-cyan { color: #35d9c3; background: rgba(53,217,195,.12); }
+    .icon-orange { color: #ffbd75; background: rgba(255,189,117,.12); }
+    .icon-pink { color: #ff91c8; background: rgba(255,105,180,.13); }
+    .icon-blue { color: #7dbbff; background: rgba(80,150,255,.13); }
+
+    .module-title {
+        color: #fff;
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .module-description {
+        color: #9ba8c7;
+        font-size: .9rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .module-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #a99cff;
+        font-size: .85rem;
+        font-weight: 700;
+    }
+
+    .admin-module:hover .module-link { color: #35d9c3; }
+
+    .admin-footer {
+        margin-top: 30px;
+        padding: 20px 25px;
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 16px;
+        background: rgba(17,26,46,.65);
+        color: #9ba8c7;
+        font-size: .85rem;
+    }
+
+    .admin-footer i { color: #35d9c3; }
+
+    @media(max-width:576px) {
+        .admin-header { padding: 25px; }
+        .chart-card { padding: 18px; }
+        .stat-number { font-size: 1.7rem; }
+    }
+</style>
+
+<div class="container admin-dashboard">
+
+    {# En-tête #}
+    <div class="admin-header">
+        <div class="admin-label">Espace sécurisé</div>
+
+        <div class="admin-status">
+            <span class="status-dot"></span>
+            Session administrateur active
+        </div>
+
+        <h1>
+            <i class="bi bi-grid-1x2-fill me-2" style="color:#8b7cff;"></i>
+            Tableau de bord
+        </h1>
+
+        <p class="mt-3 mb-0">
+            Bienvenue dans votre espace d'administration Jobs & Stages.
+            Suivez les statistiques et gérez votre plateforme.
+        </p>
+    </div>
+
+    {# Statistiques principales #}
+    <div class="mb-4">
+        <h3 class="section-heading">Vue d'ensemble</h3>
+        <p class="section-description">
+            Les indicateurs principaux de votre plateforme.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="stat-label">Total des offres</div>
+                    <div class="stat-icon purple"><i class="bi bi-briefcase-fill"></i></div>
+                </div>
+                <div class="stat-number">{{ totalOffres }}</div>
+                <div class="stat-detail">
+                    {{ offresActives }} actives · {{ offresInactives }} inactives
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="stat-label">Candidatures</div>
+                    <div class="stat-icon cyan"><i class="bi bi-file-earmark-person-fill"></i></div>
+                </div>
+                <div class="stat-number">{{ totalCandidatures }}</div>
+                <div class="stat-detail">Toutes les demandes reçues</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="stat-label">Entreprises</div>
+                    <div class="stat-icon orange"><i class="bi bi-buildings-fill"></i></div>
+                </div>
+                <div class="stat-number">{{ totalEntreprises }}</div>
+                <div class="stat-detail">Entreprises enregistrées</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="stat-label">Catégories</div>
+                    <div class="stat-icon pink"><i class="bi bi-tags-fill"></i></div>
+                </div>
+                <div class="stat-number">{{ totalCategories }}</div>
+                <div class="stat-detail">Domaines professionnels</div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Graphiques #}
+    <div class="mb-4">
+        <h3 class="section-heading">Analyse et statistiques</h3>
+        <p class="section-description">
+            Visualisez la répartition des offres et des candidatures.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-lg-5">
+            <div class="chart-card">
+                <div class="chart-title">Statut des candidatures</div>
+                <div class="chart-subtitle">
+                    En attente, acceptées et refusées
+                </div>
+                <div class="chart-container">
+                    <canvas id="candidaturesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="chart-card">
+                <div class="chart-title">Offres par type de contrat</div>
+                <div class="chart-subtitle">
+                    Répartition des opportunités disponibles
+                </div>
+                <div class="chart-container">
+                    <canvas id="offresTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="chart-card">
+                <div class="chart-title">Offres par catégorie</div>
+                <div class="chart-subtitle">
+                    Nombre d'offres enregistrées dans chaque domaine
+                </div>
+                <div class="chart-container">
+                    <canvas id="offresCategorieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {# Modules d'administration #}
+    <div class="mb-4">
+        <h3 class="section-heading">Gestion de la plateforme</h3>
+        <p class="section-description">
+            Sélectionnez un module pour accéder à ses fonctionnalités.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ path('admin_offre_index') }}" class="admin-module">
+                <div class="module-icon icon-purple"><i class="bi bi-briefcase-fill"></i></div>
+                <div class="module-title">Gestion des offres</div>
+                <div class="module-description">
+                    Ajoutez, modifiez et supprimez les offres de stage,
+                    CDI, CDD et alternance.
+                </div>
+                <span class="module-link">Gérer les offres <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ path('admin_entreprise_index') }}" class="admin-module">
+                <div class="module-icon icon-cyan"><i class="bi bi-buildings-fill"></i></div>
+                <div class="module-title">Gestion des entreprises</div>
+                <div class="module-description">
+                    Gérez les entreprises partenaires, leurs informations,
+                    leurs descriptions et leurs logos.
+                </div>
+                <span class="module-link">Gérer les entreprises <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ path('admin_categorie_index') }}" class="admin-module">
+                <div class="module-icon icon-orange"><i class="bi bi-tags-fill"></i></div>
+                <div class="module-title">Gestion des catégories</div>
+                <div class="module-description">
+                    Organisez les offres par domaine et gérez
+                    les différentes catégories professionnelles.
+                </div>
+                <span class="module-link">Gérer les catégories <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ path('admin_candidature_index') }}" class="admin-module">
+                <div class="module-icon icon-blue"><i class="bi bi-file-earmark-person-fill"></i></div>
+                <div class="module-title">Gestion des candidatures</div>
+                <div class="module-description">
+                    Consultez les candidatures, téléchargez les CV
+                    et mettez à jour les statuts des demandes.
+                </div>
+                <span class="module-link">Gérer les candidatures <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a href="{{ path('admin_user_index') }}" class="admin-module">
+                <div class="module-icon icon-pink"><i class="bi bi-people-fill"></i></div>
+                <div class="module-title">Gestion des utilisateurs</div>
+                <div class="module-description">
+                    Consultez les comptes, recherchez les utilisateurs,
+                    visualisez leurs informations et gérez les suppressions.
+                </div>
+                <span class="module-link">Gérer les utilisateurs <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="admin-footer">
+        <i class="bi bi-shield-check me-2"></i>
+        Votre espace d'administration est protégé.
+        Veillez à effectuer les opérations de gestion avec précaution.
+    </div>
+
+</div>
+
+{# Bibliothèque Chart.js #}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    if (typeof Chart === 'undefined') {
+        console.error('Chart.js n’a pas pu être chargé.');
+        return;
+    }
+
+    const chartTextColor = '#9ba8c7';
+    const chartGridColor = 'rgba(255,255,255,0.07)';
+
+    // Candidatures par statut
+    const candidatureLabels = [
+        {% for item in candidaturesParStatut %}
+            {% if item.statut == 'en_attente' %}
+                'En attente',
+            {% elseif item.statut == 'acceptee' %}
+                'Acceptées',
+            {% elseif item.statut == 'refusee' %}
+                'Refusées',
+            {% else %}
+                {{ item.statut|json_encode|raw }},
+            {% endif %}
+        {% endfor %}
+    ];
+
+    const candidatureValues = [
+        {% for item in candidaturesParStatut %}
+            {{ item.total }},
+        {% endfor %}
+    ];
+
+    new Chart(document.getElementById('candidaturesChart'), {
+        type: 'doughnut',
+        data: {
+            labels: candidatureLabels,
+            datasets: [{
+                data: candidatureValues,
+                backgroundColor: ['#8b7cff', '#35d9c3', '#ff6b8a'],
+                borderColor: '#111a2e',
+                borderWidth: 4,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: chartTextColor,
+                        padding: 18,
+                        usePointStyle: true
+                    }
+                }
+            },
+            cutout: '68%'
+        }
+    });
+
+    // Offres par type
+    const typeLabels = [
+        {% for item in offresParType %}
+            {{ item.type|json_encode|raw }},
+        {% endfor %}
+    ];
+
+    const typeValues = [
+        {% for item in offresParType %}
+            {{ item.total }},
+        {% endfor %}
+    ];
+
+    new Chart(document.getElementById('offresTypeChart'), {
+        type: 'bar',
+        data: {
+            labels: typeLabels,
+            datasets: [{
+                label: 'Nombre d’offres',
+                data: typeValues,
+                backgroundColor: [
+                    'rgba(139,124,255,0.8)',
+                    'rgba(53,217,195,0.8)',
+                    'rgba(255,189,117,0.8)',
+                    'rgba(255,105,180,0.8)'
+                ],
+                borderRadius: 8,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    ticks: { color: chartTextColor },
+                    grid: { display: false }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: chartTextColor, precision: 0 },
+                    grid: { color: chartGridColor }
+                }
+            }
+        }
+    });
+
+    // Offres par catégorie
+    const categorieLabels = [
+        {% for item in offresParCategorie %}
+            {{ item.categorie|json_encode|raw }},
+        {% endfor %}
+    ];
+
+    const categorieValues = [
+        {% for item in offresParCategorie %}
+            {{ item.total }},
+        {% endfor %}
+    ];
+
+    new Chart(document.getElementById('offresCategorieChart'), {
+        type: 'bar',
+        data: {
+            labels: categorieLabels,
+            datasets: [{
+                label: 'Nombre d’offres',
+                data: categorieValues,
+                backgroundColor: 'rgba(53,217,195,0.75)',
+                borderRadius: 7,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: { color: chartTextColor, precision: 0 },
+                    grid: { color: chartGridColor }
+                },
+                y: {
+                    ticks: { color: chartTextColor },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,451 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des offres | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .offers-page {
+        max-width: 1450px;
+        margin: 45px auto;
+        padding: 0 25px 50px;
+    }
+
+    .offers-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .offers-header h1 {
+        color: #f4f5ff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .offers-header p {
+        color: #9ba8c7;
+        margin: 0;
+    }
+
+    .btn-add-offer {
+        background: linear-gradient(135deg, #8b7cff, #6554e8);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .btn-add-offer:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139,124,255,.25);
+    }
+
+    .offers-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .offer-stat-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 17px;
+        padding: 22px;
+    }
+
+    .offer-stat-card span {
+        display: block;
+        color: #9ba8c7;
+        font-size: .9rem;
+        margin-bottom: 8px;
+    }
+
+    .offer-stat-card strong {
+        color: #f4f5ff;
+        font-size: 1.8rem;
+        font-weight: 800;
+    }
+
+    .offers-table-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .offers-table-header {
+        padding: 22px 25px;
+        border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .offers-table-header h5 {
+        color: #f4f5ff;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .offers-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .offers-table {
+        width: 100%;
+        min-width: 1100px;
+        border-collapse: collapse;
+    }
+
+    .offers-table th {
+        background: #0d1629;
+        color: #9ba8c7;
+        font-size: .82rem;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        padding: 17px 15px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .offers-table td {
+        padding: 17px 15px;
+        color: #dce3f8;
+        border-top: 1px solid rgba(255,255,255,.06);
+        font-size: .9rem;
+        vertical-align: middle;
+    }
+
+    .offers-table tr:hover td {
+        background: rgba(255,255,255,.025);
+    }
+
+    .offer-title {
+        color: #f4f5ff;
+        font-weight: 700;
+    }
+
+    .offer-type {
+        display: inline-block;
+        background: rgba(139,124,255,.14);
+        color: #b9afff;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: .78rem;
+        font-weight: 700;
+    }
+
+    .offer-status {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 20px;
+        font-size: .78rem;
+        font-weight: 700;
+    }
+
+    .status-active {
+        background: rgba(53,217,195,.12);
+        color: #35d9c3;
+    }
+
+    .status-inactive {
+        background: rgba(255,133,133,.12);
+        color: #ff8585;
+    }
+
+    .offer-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-edit-offer,
+    .btn-delete-offer {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .btn-edit-offer {
+        background: rgba(53,217,195,.12);
+        color: #35d9c3;
+    }
+
+    .btn-delete-offer {
+        background: rgba(255,133,133,.12);
+        color: #ff8585;
+    }
+
+    .btn-edit-offer:hover {
+        background: #35d9c3;
+        color: #08111f;
+    }
+
+    .btn-delete-offer:hover {
+        background: #ff8585;
+        color: #08111f;
+    }
+
+    .empty-offers {
+        text-align: center;
+        padding: 65px 20px;
+        color: #9ba8c7;
+    }
+
+    .empty-offers i {
+        font-size: 3rem;
+        color: #8b7cff;
+        display: block;
+        margin-bottom: 15px;
+    .offer-search {
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding: 18px;
+    background: #111a2e;
+    border: 1px solid rgba(139,124,255,.2);
+    border-radius: 17px;
+}
+
+.offer-search input {
+    background: #0b1325;
+    border: 1px solid rgba(255,255,255,.12);
+    color: white;
+    border-radius: 10px;
+    padding: 13px 15px;
+}
+
+.offer-search input:focus {
+    background: #0b1325;
+    color: white;
+    border-color: #8b7cff;
+    box-shadow: 0 0 0 .2rem rgba(139,124,255,.15);
+}
+
+.offer-search input::placeholder {
+    color: #8794b4;
+}
+    }
+
+    @media(max-width: 700px) {
+        .offers-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .offers-header h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<div class="offers-page">
+
+    <div class="offers-header">
+        <div>
+            <h1><i class="bi bi-briefcase"></i> Gestion des offres</h1>
+            <p>Consultez et gérez toutes les opportunités professionnelles.</p>
+        </div>
+
+        <a href="{{ path('admin_offre_new') }}" class="btn-add-offer">
+            <i class="bi bi-plus-circle"></i> Ajouter une offre
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <div class="offers-stats">
+        <div class="offer-stat-card">
+            <span><i class="bi bi-briefcase"></i> Total des offres</span>
+            <strong>{{ offres|length }}</strong>
+        </div>
+
+        <div class="offer-stat-card">
+            <span><i class="bi bi-check-circle"></i> Offres actives</span>
+            <strong>{{ offres|filter(o => o.active)|length }}</strong>
+        </div>
+
+        <div class="offer-stat-card">
+            <span><i class="bi bi-pause-circle"></i> Offres inactives</span>
+            <strong>{{ offres|filter(o => not o.active)|length }}</strong>
+        </div>
+    </div>
+
+    <div class="offers-table-card">
+
+        <div class="offers-table-header">
+            <h5><i class="bi bi-list-ul"></i> Liste des offres</h5>
+        </div>
+
+         {# Barre de recherche des offres #}
+    <form method="get"
+          action="{{ path('app_offre_index') }}"
+          class="offer-search">
+
+        <div class="row g-3 align-items-center">
+
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text"
+                          style="background:#0b1325;border-color:rgba(255,255,255,.12);color:#8b7cff;">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                        type="search"
+                        name="q"
+                        class="form-control"
+                        placeholder="Titre, entreprise, ville, catégorie..."
+                        value="{{ search|default('') }}"
+                    >
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-glow w-100">
+                    Explorer <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+
+        </div>
+
+        {% if search|default('') is not empty %}
+            <div class="mt-3">
+                <span style="color:#9ba8c7;font-size:13px;">
+                    Recherche : {{ search }}
+                </span>
+
+                <a href="{{ path('app_offre_index') }}"
+                   class="ms-2 text-decoration-none"
+                   style="color:#35d9c3;font-size:13px;">
+                    Effacer <i class="bi bi-x-circle"></i>
+                </a>
+            </div>
+        {% endif %}
+
+    </form>
+
+    {% if search|default('') is not empty %}
+        <p class="text-center mt-4" style="color:#9ba8c7;">
+            Résultats pour « {{ search }} » :
+            <strong style="color:#35d9c3;">{{ offres|length }}</strong>
+            offre(s) trouvée(s).
+        </p>
+    {% endif %}
+
+    {% if offres is not empty %}
+
+            <div class="offers-table-wrapper">
+                <table class="offers-table">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Type</th>
+                            <th>Entreprise</th>
+                            <th>Catégorie</th>
+                            <th>Ville</th>
+                            <th>Salaire</th>
+                            <th>Date limite</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for offre in offres %}
+                            <tr>
+                                <td>
+                                    <span class="offer-title">{{ offre.titre }}</span>
+                                </td>
+
+                                <td>
+                                    <span class="offer-type">{{ offre.type }}</span>
+                                </td>
+
+                                <td>{{ offre.entreprise.nom }}</td>
+
+                                <td>{{ offre.categorie.nom }}</td>
+
+                                <td>{{ offre.ville }}</td>
+
+                                <td>
+                                    {% if offre.salaire is not null %}
+                                        {{ offre.salaire|number_format(2, ',', ' ') }} DT
+                                    {% else %}
+                                        <span class="text-muted">Non précisé</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ offre.dateLimite|date('d/m/Y') }}</td>
+
+                                <td>
+                                    {% if offre.active %}
+                                        <span class="offer-status status-active">Active</span>
+                                    {% else %}
+                                        <span class="offer-status status-inactive">Inactive</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="offer-actions">
+
+                                        <a href="{{ path('admin_offre_edit', {'id': offre.id}) }}"
+                                           class="btn-edit-offer"
+                                           title="Modifier">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <form method="post"
+                                              action="{{ path('admin_offre_delete', {'id': offre.id}) }}"
+                                              onsubmit="return confirm('Voulez-vous vraiment supprimer cette offre ?');">
+
+                                            <input type="hidden"
+                                                   name="_token"
+                                                   value="{{ csrf_token('delete' ~ offre.id) }}">
+
+                                            <button type="submit"
+                                                    class="btn-delete-offer"
+                                                    title="Supprimer">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="empty-offers">
+                <i class="bi bi-inbox"></i>
+                <h5>Aucune offre disponible</h5>
+                <p>Commencez par ajouter votre première offre.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

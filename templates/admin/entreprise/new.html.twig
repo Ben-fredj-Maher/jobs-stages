@@ -1,0 +1,258 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une entreprise | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .company-form-page {
+        max-width: 900px;
+        margin: 45px auto;
+        padding-bottom: 50px;
+    }
+
+    .form-header {
+        margin-bottom: 28px;
+    }
+
+    .form-header h1 {
+        color: #fff;
+        font-size: 30px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .form-header p {
+        color: #9ba8c7;
+    }
+
+    .company-form-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    }
+
+    .company-form-card label {
+        color: #f4f5ff;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .company-form-card .form-control {
+        background: #17233b;
+        border: 1px solid rgba(255,255,255,.1);
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 15px;
+    }
+
+    .company-form-card .form-control:focus {
+        background: #17233b;
+        color: #fff;
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 3px rgba(139,124,255,.15);
+    }
+
+    .company-form-card .form-control::placeholder {
+        color: #7886a5;
+    }
+
+    .company-form-card input[type="file"] {
+        padding: 10px;
+    }
+
+    .company-form-card input[type="file"]::file-selector-button {
+        background: #26334d;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        padding: 8px 13px;
+        margin-right: 12px;
+        cursor: pointer;
+    }
+
+    .form-help {
+        color: #9ba8c7;
+        font-size: 13px;
+        margin-top: 8px;
+        display: block;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+    }
+
+    .btn-save-company {
+        background: linear-gradient(135deg,#8b7cff,#6754e8);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 23px;
+        font-weight: 700;
+    }
+
+    .btn-save-company:hover {
+        color: #fff;
+        opacity: .9;
+    }
+
+    .btn-back-company {
+        background: #26334d;
+        color: #fff;
+        border-radius: 10px;
+        padding: 12px 23px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-back-company:hover {
+        background: #34435f;
+        color: #fff;
+    }
+
+    .alert {
+        border-radius: 10px;
+    }
+
+    @media(max-width:576px) {
+        .company-form-card {
+            padding: 22px;
+        }
+
+        .form-header h1 {
+            font-size: 24px;
+        }
+    }
+</style>
+
+<div class="container company-form-page">
+
+    <div class="form-header">
+        <h1>
+            <i class="bi bi-building-add me-2" style="color:#8b7cff;"></i>
+            Ajouter une entreprise
+        </h1>
+
+        <p>
+            Renseignez les informations de la nouvelle entreprise et ajoutez son logo.
+        </p>
+    </div>
+
+    <div class="company-form-card">
+
+        {% for message in app.flashes('danger') %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {{ form_start(form, {
+            'attr': {
+                'enctype': 'multipart/form-data'
+            }
+        }) }}
+
+        {# Nom de l'entreprise #}
+        <div class="mb-4">
+            {{ form_label(form.nom) }}
+
+            {{ form_widget(form.nom, {
+                attr: {
+                    class: 'form-control',
+                    placeholder: "Ex : Tech Solutions"
+                }
+            }) }}
+
+            {{ form_errors(form.nom) }}
+        </div>
+
+        {# Ville #}
+        <div class="mb-4">
+            {{ form_label(form.ville) }}
+
+            {{ form_widget(form.ville, {
+                attr: {
+                    class: 'form-control',
+                    placeholder: "Ex : Tunis"
+                }
+            }) }}
+
+            {{ form_errors(form.ville) }}
+        </div>
+
+        {# Site web #}
+        <div class="mb-4">
+            {{ form_label(form.siteWeb) }}
+
+            {{ form_widget(form.siteWeb, {
+                attr: {
+                    class: 'form-control',
+                    placeholder: "https://www.exemple.com"
+                }
+            }) }}
+
+            {{ form_errors(form.siteWeb) }}
+        </div>
+
+        {# Description #}
+        <div class="mb-4">
+            {{ form_label(form.description) }}
+
+            {{ form_widget(form.description, {
+                attr: {
+                    class: 'form-control',
+                    rows: 5,
+                    placeholder: "Présentez brièvement l'entreprise..."
+                }
+            }) }}
+
+            {{ form_errors(form.description) }}
+        </div>
+
+        {# Logo #}
+        <div class="mb-4">
+            {{ form_label(form.logoFile) }}
+
+            {{ form_widget(form.logoFile, {
+                attr: {
+                    class: 'form-control',
+                    accept: 'image/jpeg,image/png,image/webp'
+                }
+            }) }}
+
+            <small class="form-help">
+                <i class="bi bi-info-circle me-1"></i>
+                Formats acceptés : JPG, PNG et WEBP. Taille maximale : 2 Mo.
+            </small>
+
+            {{ form_errors(form.logoFile) }}
+        </div>
+
+        {# Boutons #}
+        <div class="form-actions">
+
+            <button type="submit" class="btn btn-save-company">
+                <i class="bi bi-check-circle me-2"></i>
+                Enregistrer l'entreprise
+            </button>
+
+            <a href="{{ path('admin_entreprise_index') }}"
+               class="btn-back-company">
+                <i class="bi bi-arrow-left me-2"></i>
+                Retour
+            </a>
+
+        </div>
+
+        {{ form_end(form) }}
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,357 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .users-page {
+        padding: 45px 0 70px;
+    }
+
+    .users-header {
+        background: linear-gradient(120deg, #151d35, #211d42);
+        border: 1px solid rgba(139,124,255,.2);
+        border-radius: 22px;
+        padding: 30px;
+        margin-bottom: 28px;
+    }
+
+    .users-header h1 {
+        font-weight: 800;
+        color: #fff;
+    }
+
+    .users-header p {
+        color: #9ba8c7;
+        margin-bottom: 0;
+    }
+
+    .stat-card, .users-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 18px;
+        padding: 22px;
+        height: 100%;
+    }
+
+    .stat-label {
+        color: #9ba8c7;
+        font-size: .9rem;
+    }
+
+    .stat-value {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-top: 8px;
+    }
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        font-size: 1.3rem;
+        background: rgba(139,124,255,.15);
+        color: #a99cff;
+    }
+
+    .users-card {
+        padding: 25px;
+        margin-top: 25px;
+    }
+
+    .users-card h4 {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .search-input {
+        background: #0b1325 !important;
+        border: 1px solid rgba(255,255,255,.12) !important;
+        color: #fff !important;
+        border-radius: 11px !important;
+        padding: 12px 15px;
+    }
+
+    .search-input::placeholder {
+        color: #7f8ba8;
+    }
+
+    .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: #dce3f7;
+        --bs-table-border-color: rgba(255,255,255,.07);
+        vertical-align: middle;
+        margin-top: 18px;
+    }
+
+    .table thead th {
+        color: #8f9bb9;
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        font-weight: 700;
+        padding: 15px 12px;
+        white-space: nowrap;
+    }
+
+    .table tbody td {
+        padding: 16px 12px;
+    }
+
+    .user-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #8b7cff, #35d9c3);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+    }
+
+    .user-name {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .user-email {
+        color: #9ba8c7;
+        font-size: .85rem;
+    }
+
+    .role-badge {
+        display: inline-block;
+        border-radius: 30px;
+        padding: 6px 11px;
+        font-size: .75rem;
+        font-weight: 700;
+    }
+
+    .role-admin {
+        background: rgba(255,105,180,.13);
+        color: #ff91c8;
+    }
+
+    .role-client {
+        background: rgba(53,217,195,.12);
+        color: #35d9c3;
+    }
+
+    .btn-details {
+        background: rgba(139,124,255,.15);
+        color: #b7acff;
+        border: 1px solid rgba(139,124,255,.25);
+        border-radius: 9px;
+        padding: 7px 11px;
+        text-decoration: none;
+        font-size: .85rem;
+    }
+
+    .btn-details:hover {
+        background: #8b7cff;
+        color: white;
+    }
+
+    .btn-delete {
+        background: rgba(255,90,110,.12);
+        color: #ff8795;
+        border: 1px solid rgba(255,90,110,.2);
+        border-radius: 9px;
+        padding: 7px 11px;
+        font-size: .85rem;
+    }
+
+    .btn-delete:hover {
+        background: #e05265;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        color: #9ba8c7;
+        padding: 45px 15px;
+    }
+
+    .empty-state i {
+        font-size: 2.5rem;
+        color: #8b7cff;
+        display: block;
+        margin-bottom: 12px;
+    }
+</style>
+
+<div class="container users-page">
+
+    <div class="users-header">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <div class="text-uppercase mb-2" style="color:#8b7cff;letter-spacing:2px;font-size:.75rem;">
+                    Administration
+                </div>
+                <h1><i class="bi bi-people-fill me-2"></i>Gestion des utilisateurs</h1>
+                <p>Consultez et gérez les comptes de votre plateforme.</p>
+            </div>
+
+            <a href="{{ path('app_admin') }}" class="btn btn-outline-light rounded-pill px-4">
+                <i class="bi bi-arrow-left me-2"></i>Retour au tableau de bord
+            </a>
+        </div>
+    </div>
+
+    {# Statistiques #}
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Total utilisateurs</div>
+                        <div class="stat-value">{{ totalUsers }}</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-people"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Clients</div>
+                        <div class="stat-value">{{ clientCount }}</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-person"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="stat-label">Administrateurs</div>
+                        <div class="stat-value">{{ adminCount }}</div>
+                    </div>
+                    <div class="stat-icon"><i class="bi bi-shield-check"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Liste des utilisateurs #}
+    <div class="users-card">
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <div>
+                <h4 class="mb-1">Liste des comptes</h4>
+                <div class="user-email">Recherchez un utilisateur par son nom, prénom ou email.</div>
+            </div>
+        </div>
+
+        <form method="get" action="{{ path('admin_user_index') }}" class="row g-2 mb-4">
+            <div class="col-md-9">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control search-input"
+                    placeholder="Exemple : Maher, Ben Fredj ou email..."
+                    value="{{ search }}"
+                >
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary rounded-3 flex-grow-1">
+                    <i class="bi bi-search me-1"></i> Rechercher
+                </button>
+                <a href="{{ path('admin_user_index') }}" class="btn btn-outline-light rounded-3">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="user-avatar">
+                                        {{ user.prenom|first|upper }}{{ user.nom|first|upper }}
+                                    </div>
+                                    <div class="user-name">
+                                        {{ user.prenom }} {{ user.nom }}
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>{{ user.email }}</td>
+
+                            <td>
+                                {% if 'ROLE_ADMIN' in user.roles %}
+                                    <span class="role-badge role-admin">
+                                        <i class="bi bi-shield-fill me-1"></i>Administrateur
+                                    </span>
+                                {% else %}
+                                    <span class="role-badge role-client">
+                                        <i class="bi bi-person-fill me-1"></i>Client
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end">
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="{{ path('admin_user_show', {id: user.id}) }}"
+                                       class="btn-details">
+                                        <i class="bi bi-eye me-1"></i>Voir
+                                    </a>
+
+                                    {% if app.user.id != user.id %}
+                                        <form method="post"
+                                              action="{{ path('admin_user_delete', {id: user.id}) }}"
+                                              onsubmit="return confirm('Voulez-vous vraiment supprimer ce compte ?');">
+                                            <input type="hidden" name="_token"
+                                                   value="{{ csrf_token('delete_user_' ~ user.id) }}">
+                                            <button type="submit" class="btn-delete">
+                                                <i class="bi bi-trash me-1"></i>Supprimer
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <i class="bi bi-person-x"></i>
+                                    <h5>Aucun utilisateur trouvé</h5>
+                                    <p class="mb-0">Essayez avec un autre nom ou une autre adresse email.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="user-email mt-3">
+            {{ users|length }} résultat(s) affiché(s)
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

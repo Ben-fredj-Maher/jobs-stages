@@ -1,0 +1,598 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos offres | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .offers-page {
+        padding: 55px 0 80px;
+    }
+
+    /* HEADER */
+    .offers-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .offers-header .eyebrow {
+        color: #35d9c3;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 12px;
+    }
+
+    .offers-header h1 {
+        color: #f4f5ff;
+        font-size: clamp(30px, 5vw, 46px);
+        font-weight: 800;
+        margin: 15px 0;
+    }
+
+    .offers-header p {
+        color: #9ba8c7;
+        max-width: 600px;
+        margin: auto;
+    }
+
+    /* FILTER PANEL */
+    .filter-panel {
+        background: linear-gradient(145deg, #111a2e, #10182b);
+        border: 1px solid rgba(139,124,255,.22);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 35px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.15);
+    }
+
+    .filter-title {
+        color: #f4f5ff;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .filter-title i {
+        color: #8b7cff;
+        margin-right: 8px;
+    }
+
+    .filter-label {
+        display: block;
+        color: #b7c1d9;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .filter-control {
+        width: 100%;
+        min-height: 47px;
+        padding: 10px 13px;
+        color: #f4f5ff;
+        background: #0b1325;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 10px;
+        outline: none;
+    }
+
+    .filter-control:focus {
+        color: white;
+        background: #0b1325;
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 .2rem rgba(139,124,255,.13);
+    }
+
+    .filter-control option {
+        color: white;
+        background: #111a2e;
+    }
+
+    .filter-control::placeholder {
+        color: #8794b4;
+    }
+
+    .btn-filter {
+        min-height: 47px;
+        width: 100%;
+        color: white;
+        background: linear-gradient(110deg, #8b7cff, #6957e8);
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .btn-filter:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(139,124,255,.3);
+    }
+
+    .btn-reset {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 47px;
+        width: 100%;
+        color: #35d9c3;
+        background: rgba(53,217,195,.07);
+        border: 1px solid rgba(53,217,195,.25);
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .btn-reset:hover {
+        color: white;
+        background: rgba(53,217,195,.15);
+    }
+
+    /* RESULTS */
+    .results-info {
+        color: #9ba8c7;
+        margin-bottom: 22px;
+        font-size: 14px;
+    }
+
+    .results-info strong {
+        color: #35d9c3;
+    }
+
+    /* OFFER CARDS */
+    .offer-card {
+        height: 100%;
+        padding: 25px;
+        background: #111a2e;
+        border: 1px solid rgba(139,124,255,.18);
+        border-radius: 20px;
+        transition: .3s ease;
+    }
+
+    .offer-card:hover {
+        transform: translateY(-6px);
+        border-color: #8b7cff;
+        box-shadow: 0 15px 35px rgba(0,0,0,.22);
+    }
+
+    .offer-type {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 30px;
+        background: rgba(139,124,255,.13);
+        color: #a99dff;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .offer-card h3 {
+        color: #f4f5ff;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 20px 0 12px;
+    }
+
+    .offer-company {
+        color: #35d9c3;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .offer-info {
+        color: #9ba8c7;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .offer-description {
+        color: #b7c1d9;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 18px 0;
+        min-height: 48px;
+    }
+
+    .offer-footer {
+        border-top: 1px solid rgba(255,255,255,.08);
+        padding-top: 18px;
+        margin-top: 20px;
+    }
+
+    .btn-offer {
+        display: inline-block;
+        text-decoration: none;
+        color: white;
+        background: linear-gradient(135deg, #7865f5, #5544c8);
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .btn-offer:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(120,101,245,.3);
+    }
+
+    /* EMPTY STATE */
+    .empty-offers {
+        text-align: center;
+        padding: 65px 20px;
+        background: #111a2e;
+        border: 1px solid rgba(139,124,255,.18);
+        border-radius: 20px;
+        color: #9ba8c7;
+    }
+
+    .empty-offers h3 {
+        color: #f4f5ff;
+        margin: 18px 0 10px;
+    }
+
+    /* PAGINATION */
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 45px;
+    }
+
+    .page-link-custom {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 13px;
+        color: #b7c1d9;
+        background: #111a2e;
+        border: 1px solid rgba(139,124,255,.2);
+        border-radius: 10px;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .page-link-custom:hover {
+        color: white;
+        border-color: #8b7cff;
+        background: rgba(139,124,255,.15);
+    }
+
+    .page-link-custom.active {
+        color: white;
+        background: linear-gradient(110deg, #8b7cff, #6957e8);
+        border-color: transparent;
+        font-weight: 700;
+        box-shadow: 0 5px 15px rgba(139,124,255,.2);
+    }
+
+    .page-link-custom.disabled {
+        opacity: .35;
+        pointer-events: none;
+    }
+
+    @media(max-width: 576px) {
+        .offers-page {
+            padding-top: 35px;
+        }
+
+        .filter-panel {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="container offers-page">
+
+    {# HEADER #}
+    <div class="offers-header">
+        <div class="eyebrow">Construisez votre avenir</div>
+
+        <h1>Découvrez nos offres</h1>
+
+        <p>
+            Trouvez l'opportunité qui correspond à vos ambitions
+            et donnez un nouvel élan à votre carrière.
+        </p>
+    </div>
+
+    {# FILTER FORM #}
+    <div class="filter-panel">
+
+        <div class="filter-title">
+            <i class="bi bi-sliders"></i>
+            Rechercher et filtrer les offres
+        </div>
+
+        <form method="get" action="{{ path('app_offre_index') }}">
+
+            <div class="row g-3">
+
+                {# KEYWORD #}
+                <div class="col-lg-12">
+                    <label class="filter-label" for="search">
+                        Mot-clé
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        name="q"
+                        class="filter-control"
+                        placeholder="Titre, entreprise, description..."
+                        value="{{ search }}"
+                    >
+                </div>
+
+                {# TYPE #}
+                <div class="col-md-4">
+                    <label class="filter-label" for="type">
+                        Type d'offre
+                    </label>
+
+                    <select
+                        name="type"
+                        id="type"
+                        class="filter-control"
+                    >
+                        <option value="">Tous les types</option>
+
+                        {% for typeOption in typesDisponibles %}
+                            <option
+                                value="{{ typeOption }}"
+                                {% if type == typeOption %}selected{% endif %}
+                            >
+                                {{ typeOption }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# CITY #}
+                <div class="col-md-4">
+                    <label class="filter-label" for="ville">
+                        Ville
+                    </label>
+
+                    <select
+                        name="ville"
+                        id="ville"
+                        class="filter-control"
+                    >
+                        <option value="">Toutes les villes</option>
+
+                        {% for villeOption in villes %}
+                            <option
+                                value="{{ villeOption }}"
+                                {% if ville == villeOption %}selected{% endif %}
+                            >
+                                {{ villeOption }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# CATEGORY #}
+                <div class="col-md-4">
+                    <label class="filter-label" for="categorie">
+                        Catégorie
+                    </label>
+
+                    <select
+                        name="categorie"
+                        id="categorie"
+                        class="filter-control"
+                    >
+                        <option value="">Toutes les catégories</option>
+
+                        {% for categorieOption in categories %}
+                            <option
+                                value="{{ categorieOption.id }}"
+                                {% if categorie == categorieOption.id %}selected{% endif %}
+                            >
+                                {{ categorieOption.nom }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {# BUTTONS #}
+                <div class="col-md-8">
+                    <button type="submit" class="btn-filter">
+                        <i class="bi bi-search me-2"></i>
+                        Appliquer les filtres
+                    </button>
+                </div>
+
+                <div class="col-md-4">
+                    <a
+                        href="{{ path('app_offre_index') }}"
+                        class="btn-reset"
+                    >
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>
+                        Réinitialiser
+                    </a>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+
+    {# RESULTS COUNT #}
+    <div class="results-info">
+        <i class="bi bi-briefcase me-2"></i>
+
+        <strong>{{ totalOffres }}</strong>
+        offre(s) trouvée(s).
+
+        {% if totalOffres > 0 %}
+            Affichage de la page
+            <strong>{{ page }}</strong>
+            sur
+            <strong>{{ totalPages }}</strong>.
+        {% endif %}
+    </div>
+
+    {# OFFERS LIST #}
+    {% if offres is not empty %}
+
+        <div class="row g-4">
+
+            {% for offre in offres %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="offer-card">
+
+                        <span class="offer-type">
+                            {{ offre.type }}
+                        </span>
+
+                        <h3>{{ offre.titre }}</h3>
+
+                        <div class="offer-company">
+                            <i class="bi bi-building"></i>
+                            {{ offre.entreprise.nom }}
+                        </div>
+
+                        <div class="offer-info">
+                            <i class="bi bi-geo-alt"></i>
+                            {{ offre.ville }}
+                        </div>
+
+                        <div class="offer-info">
+                            <i class="bi bi-grid"></i>
+                            {{ offre.categorie.nom }}
+                        </div>
+
+                        {% if offre.salaire is not null %}
+                            <div class="offer-info">
+                                <i class="bi bi-cash-stack"></i>
+                                {{ offre.salaire }} DT
+                            </div>
+                        {% endif %}
+
+                        <div class="offer-description">
+                            {{ offre.description|length > 110
+                                ? offre.description|slice(0, 110) ~ '...'
+                                : offre.description
+                            }}
+                        </div>
+
+                        <div class="offer-info">
+                            <i class="bi bi-calendar-event"></i>
+                            Date limite :
+                            {{ offre.dateLimite|date('d/m/Y') }}
+                        </div>
+
+                        <div class="offer-footer">
+                            <a
+                                href="{{ path('app_offre_show', {id: offre.id}) }}"
+                                class="btn-offer"
+                            >
+                                Voir les détails
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {# PAGINATION #}
+        {% if totalPages > 1 %}
+
+            <div class="pagination-container">
+
+                {# PREVIOUS PAGE #}
+                <a
+                    href="{{ path('app_offre_index', {
+                        q: search,
+                        type: type,
+                        ville: ville,
+                        categorie: categorie,
+                        page: page - 1
+                    }) }}"
+                    class="page-link-custom {{ page == 1 ? 'disabled' : '' }}"
+                    aria-label="Page précédente"
+                >
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+
+                {# PAGE NUMBERS #}
+                {% for numero in 1..totalPages %}
+
+                    <a
+                        href="{{ path('app_offre_index', {
+                            q: search,
+                            type: type,
+                            ville: ville,
+                            categorie: categorie,
+                            page: numero
+                        }) }}"
+                        class="page-link-custom {{ page == numero ? 'active' : '' }}"
+                    >
+                        {{ numero }}
+                    </a>
+
+                {% endfor %}
+
+                {# NEXT PAGE #}
+                <a
+                    href="{{ path('app_offre_index', {
+                        q: search,
+                        type: type,
+                        ville: ville,
+                        categorie: categorie,
+                        page: page + 1
+                    }) }}"
+                    class="page-link-custom {{ page == totalPages ? 'disabled' : '' }}"
+                    aria-label="Page suivante"
+                >
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        {# EMPTY STATE #}
+        <div class="empty-offers">
+
+            <i class="bi bi-search" style="font-size:45px;color:#8b7cff;"></i>
+
+            <h3>Aucune offre trouvée</h3>
+
+            <p>
+                Aucune offre ne correspond à vos critères de recherche.
+                Essayez de modifier vos filtres.
+            </p>
+
+            <a
+                href="{{ path('app_offre_index') }}"
+                class="btn-offer mt-3"
+            >
+                Voir toutes les offres
+                <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

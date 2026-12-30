@@ -1,0 +1,337 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes favoris | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .favorites-page {
+        padding: 55px 0 80px;
+        min-height: 75vh;
+    }
+
+    .favorites-header {
+        background: linear-gradient(135deg, #151d35, #211d42);
+        border: 1px solid rgba(139,124,255,.2);
+        border-radius: 24px;
+        padding: 35px;
+        margin-bottom: 35px;
+    }
+
+    .favorites-header h1 {
+        color: #f4f5ff;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .favorites-header p {
+        color: #9ba8c7;
+        margin-bottom: 0;
+    }
+
+    .header-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: rgba(255,92,117,.12);
+        color: #ff7188;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .favorite-card {
+        height: 100%;
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 25px;
+        transition: .3s ease;
+    }
+
+    .favorite-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(139,124,255,.4);
+    }
+
+    .favorite-type {
+        display: inline-block;
+        background: rgba(139,124,255,.13);
+        color: #b4aaff;
+        border: 1px solid rgba(139,124,255,.2);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .favorite-card h3 {
+        color: #f4f5ff;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .company-name {
+        color: #9ba8c7;
+        margin-bottom: 20px;
+    }
+
+    .favorite-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        color: #9ba8c7;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .favorite-info i {
+        color: #8b7cff;
+        margin-right: 5px;
+    }
+
+    .favorite-description {
+        color: #9ba8c7;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 22px;
+    }
+
+    .favorite-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: auto;
+    }
+
+    .btn-details {
+        flex: 1;
+        text-align: center;
+        text-decoration: none;
+        background: rgba(139,124,255,.13);
+        border: 1px solid rgba(139,124,255,.3);
+        color: #b4aaff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .btn-details:hover {
+        background: #8b7cff;
+        color: white;
+    }
+
+    .btn-remove {
+        background: rgba(255,92,117,.1);
+        border: 1px solid rgba(255,92,117,.3);
+        color: #ff7188;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        transition: .3s;
+    }
+
+    .btn-remove:hover {
+        background: #ff5c75;
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 22px;
+        padding: 55px 25px;
+    }
+
+    .empty-state > i {
+        font-size: 55px;
+        color: #ff7188;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h3 {
+        color: #f4f5ff;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .empty-state p {
+        color: #9ba8c7;
+        margin-bottom: 25px;
+    }
+
+    .btn-explore {
+        display: inline-block;
+        text-decoration: none;
+        background: linear-gradient(135deg, #8b7cff, #6655df);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .btn-explore:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139,124,255,.25);
+    }
+</style>
+
+<div class="container favorites-page">
+
+    <div class="favorites-header">
+        <div class="header-icon">
+            <i class="bi bi-heart-fill"></i>
+        </div>
+
+        <h1>Mes favoris</h1>
+
+        <p>
+            Retrouvez les offres que vous avez enregistrées pour les consulter plus tard.
+        </p>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle me-2"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    {% if favoris is not empty %}
+
+        <div class="row g-4">
+
+            {% for favori in favoris %}
+
+                <div class="col-lg-6 col-xl-4">
+
+                    <div class="favorite-card d-flex flex-column">
+
+                        <div>
+                            <span class="favorite-type">
+                                {{ favori.offre.type }}
+                            </span>
+
+                            <h3>{{ favori.offre.titre }}</h3>
+
+                            <p class="company-name">
+                                <i class="bi bi-building me-2"></i>
+                                {{ favori.offre.entreprise.nom }}
+                            </p>
+
+                            <div class="favorite-info">
+
+                                <span>
+                                    <i class="bi bi-geo-alt"></i>
+                                    {{ favori.offre.ville }}
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-calendar3"></i>
+                                    Limite :
+                                    {{ favori.offre.dateLimite|date('d/m/Y') }}
+                                </span>
+
+                                {% if favori.offre.salaire is not null %}
+                                    <span>
+                                        <i class="bi bi-cash"></i>
+                                        {{ favori.offre.salaire }} TND
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <p class="favorite-description">
+                                {{ favori.offre.description|length > 130
+                                    ? favori.offre.description|slice(0, 130) ~ '...'
+                                    : favori.offre.description }}
+                            </p>
+                        </div>
+
+                        <div class="favorite-actions">
+
+                            <a
+                                href="{{ path('app_offre_show', {id: favori.offre.id}) }}"
+                                class="btn-details"
+                            >
+                                <i class="bi bi-eye me-1"></i>
+                                Voir l'offre
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{{ path('app_favori_remove', {id: favori.id}) }}"
+                                onsubmit="return confirm('Voulez-vous vraiment retirer cette offre de vos favoris ?');"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token('supprimer_favori_' ~ favori.id) }}"
+                                >
+
+                                <button type="submit" class="btn-remove">
+                                    <i class="bi bi-trash me-1"></i>
+                                    Retirer
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <i class="bi bi-heart"></i>
+
+            <h3>Aucun favori pour le moment</h3>
+
+            <p>
+                Vous n'avez pas encore enregistré d'offres.
+                Explorez les opportunités et ajoutez celles qui vous intéressent !
+            </p>
+
+            <a href="{{ path('app_offre_index') }}" class="btn-explore">
+                <i class="bi bi-search me-2"></i>
+                Explorer les offres
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,198 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails utilisateur | Jobs & Stages{% endblock %}
+
+{% block body %}
+
+<style>
+    .user-detail-page {
+        padding: 45px 0 70px;
+    }
+
+    .detail-header {
+        background: linear-gradient(120deg, #151d35, #211d42);
+        border: 1px solid rgba(139,124,255,.2);
+        border-radius: 22px;
+        padding: 30px;
+        margin-bottom: 25px;
+    }
+
+    .detail-header h1 {
+        color: white;
+        font-weight: 800;
+    }
+
+    .detail-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 20px;
+        padding: 28px;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+        display: grid;
+        place-items: center;
+        border-radius: 25px;
+        margin: 0 auto 18px;
+        background: linear-gradient(135deg, #8b7cff, #35d9c3);
+        color: white;
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .profile-name {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 800;
+    }
+
+    .profile-email {
+        color: #9ba8c7;
+    }
+
+    .info-item {
+        background: #0b1325;
+        border: 1px solid rgba(255,255,255,.06);
+        border-radius: 13px;
+        padding: 17px;
+        margin-bottom: 12px;
+    }
+
+    .info-label {
+        color: #8f9bb9;
+        font-size: .8rem;
+        margin-bottom: 6px;
+    }
+
+    .info-value {
+        color: #fff;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .role-badge {
+        display: inline-block;
+        border-radius: 30px;
+        padding: 7px 13px;
+        font-size: .8rem;
+        font-weight: 700;
+    }
+
+    .role-admin {
+        background: rgba(255,105,180,.13);
+        color: #ff91c8;
+    }
+
+    .role-client {
+        background: rgba(53,217,195,.12);
+        color: #35d9c3;
+    }
+</style>
+
+<div class="container user-detail-page">
+
+    <div class="detail-header">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <div class="text-uppercase mb-2"
+                     style="color:#8b7cff;letter-spacing:2px;font-size:.75rem;">
+                    Administration
+                </div>
+                <h1><i class="bi bi-person-vcard me-2"></i>Détails de l'utilisateur</h1>
+                <p class="mb-0" style="color:#9ba8c7;">
+                    Consultez les informations de ce compte.
+                </p>
+            </div>
+
+            <a href="{{ path('admin_user_index') }}"
+               class="btn btn-outline-light rounded-pill px-4">
+                <i class="bi bi-arrow-left me-2"></i>Retour à la liste
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="detail-card">
+
+                <div class="text-center mb-4">
+                    <div class="profile-avatar">
+                        {{ user.prenom|first|upper }}{{ user.nom|first|upper }}
+                    </div>
+
+                    <div class="profile-name">
+                        {{ user.prenom }} {{ user.nom }}
+                    </div>
+
+                    <div class="profile-email">
+                        {{ user.email }}
+                    </div>
+
+                    <div class="mt-3">
+                        {% if 'ROLE_ADMIN' in user.roles %}
+                            <span class="role-badge role-admin">
+                                <i class="bi bi-shield-fill me-1"></i>Administrateur
+                            </span>
+                        {% else %}
+                            <span class="role-badge role-client">
+                                <i class="bi bi-person-fill me-1"></i>Client
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <hr style="border-color:rgba(255,255,255,.1);">
+
+                <h5 class="text-white fw-bold mb-3">
+                    <i class="bi bi-info-circle me-2" style="color:#8b7cff;"></i>
+                    Informations du compte
+                </h5>
+
+                <div class="info-item">
+                    <div class="info-label">Identifiant</div>
+                    <div class="info-value">#{{ user.id }}</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Nom</div>
+                    <div class="info-value">{{ user.nom }}</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Prénom</div>
+                    <div class="info-value">{{ user.prenom }}</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Adresse email</div>
+                    <div class="info-value">{{ user.email }}</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">Rôle du compte</div>
+                    <div class="info-value">
+                        {% if 'ROLE_ADMIN' in user.roles %}
+                            Administrateur
+                        {% else %}
+                            Client
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="{{ path('admin_user_index') }}"
+                       class="btn btn-primary rounded-pill px-4">
+                        <i class="bi bi-arrow-left me-2"></i>Retour aux utilisateurs
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

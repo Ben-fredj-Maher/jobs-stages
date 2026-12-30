@@ -1,0 +1,241 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une offre | Jobs & Stages{% endblock %}
+
+{% block body %}
+<style>
+    .offer-form-page {
+        max-width: 1050px;
+        margin: 45px auto;
+        padding: 0 20px 50px;
+    }
+
+    .offer-form-header {
+        margin-bottom: 30px;
+    }
+
+    .offer-form-header h1 {
+        color: #f4f5ff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .offer-form-header p {
+        color: #9ba8c7;
+    }
+
+    .offer-form-card {
+        background: #111a2e;
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 22px;
+        padding: 35px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    }
+
+    .form-section-title {
+        color: #35d9c3;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin: 10px 0 22px;
+    }
+
+    .offer-form-card label {
+        display: block;
+        color: #dce3f8;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .offer-form-card input:not([type="checkbox"]),
+    .offer-form-card textarea,
+    .offer-form-card select {
+        width: 100%;
+        background: #0b1325;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 11px;
+        color: #f4f5ff;
+        padding: 12px 15px;
+        margin-bottom: 22px;
+        outline: none;
+    }
+
+    .offer-form-card input:focus,
+    .offer-form-card textarea:focus,
+    .offer-form-card select:focus {
+        border-color: #8b7cff;
+        box-shadow: 0 0 0 3px rgba(139,124,255,.13);
+    }
+
+    .offer-form-card select option {
+        background: #111a2e;
+        color: #f4f5ff;
+    }
+
+    .offer-form-card textarea {
+        resize: vertical;
+        min-height: 130px;
+    }
+
+    .active-field {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 5px 0 25px;
+    }
+
+    .active-field input {
+        width: 19px;
+        height: 19px;
+        accent-color: #35d9c3;
+    }
+
+    .active-field label {
+        margin: 0;
+    }
+
+    .offer-submit {
+        background: linear-gradient(135deg, #8b7cff, #6554e8);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 13px 25px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .offer-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139,124,255,.25);
+    }
+
+    .offer-cancel {
+        color: #9ba8c7;
+        text-decoration: none;
+        margin-left: 18px;
+    }
+
+    .offer-cancel:hover {
+        color: white;
+    }
+
+    .form-errors {
+        color: #ff8585;
+        font-size: .85rem;
+        margin-top: -17px;
+        margin-bottom: 15px;
+    }
+
+    @media(max-width: 600px) {
+        .offer-form-card {
+            padding: 22px 17px;
+        }
+    }
+</style>
+
+<div class="offer-form-page">
+
+    <div class="offer-form-header">
+        <h1><i class="bi bi-pencil-square"></i> Modifier une offre</h1>
+        <p>Modifiez les informations de l'offre sélectionnée.</p>
+    </div>
+
+    <div class="offer-form-card">
+
+        {% for message in app.flashes('danger') %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+
+        {{ form_start(form) }}
+
+        <h5 class="form-section-title">
+            <i class="bi bi-card-text"></i> Informations générales
+        </h5>
+
+        <div class="row">
+            <div class="col-md-6">
+                {{ form_label(form.titre) }}
+                {{ form_widget(form.titre) }}
+                <div class="form-errors">{{ form_errors(form.titre) }}</div>
+            </div>
+
+            <div class="col-md-6">
+                {{ form_label(form.type) }}
+                {{ form_widget(form.type) }}
+                <div class="form-errors">{{ form_errors(form.type) }}</div>
+            </div>
+
+            <div class="col-12">
+                {{ form_label(form.description) }}
+                {{ form_widget(form.description) }}
+                <div class="form-errors">{{ form_errors(form.description) }}</div>
+            </div>
+        </div>
+
+        <h5 class="form-section-title">
+            <i class="bi bi-geo-alt"></i> Localisation et rémunération
+        </h5>
+
+        <div class="row">
+            <div class="col-md-6">
+                {{ form_label(form.ville) }}
+                {{ form_widget(form.ville) }}
+                <div class="form-errors">{{ form_errors(form.ville) }}</div>
+            </div>
+
+            <div class="col-md-6">
+                {{ form_label(form.salaire) }}
+                {{ form_widget(form.salaire) }}
+                <div class="form-errors">{{ form_errors(form.salaire) }}</div>
+            </div>
+        </div>
+
+        <h5 class="form-section-title">
+            <i class="bi bi-diagram-3"></i> Organisation
+        </h5>
+
+        <div class="row">
+            <div class="col-md-6">
+                {{ form_label(form.entreprise) }}
+                {{ form_widget(form.entreprise) }}
+                <div class="form-errors">{{ form_errors(form.entreprise) }}</div>
+            </div>
+
+            <div class="col-md-6">
+                {{ form_label(form.categorie) }}
+                {{ form_widget(form.categorie) }}
+                <div class="form-errors">{{ form_errors(form.categorie) }}</div>
+            </div>
+
+            <div class="col-md-6">
+                {{ form_label(form.dateLimite) }}
+                {{ form_widget(form.dateLimite) }}
+                <div class="form-errors">{{ form_errors(form.dateLimite) }}</div>
+            </div>
+        </div>
+
+        <h5 class="form-section-title">
+            <i class="bi bi-toggle-on"></i> Publication
+        </h5>
+
+        <div class="active-field">
+            {{ form_widget(form.active) }}
+            {{ form_label(form.active) }}
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="offer-submit">
+                <i class="bi bi-check-circle"></i> Enregistrer les modifications
+            </button>
+
+            <a href="{{ path('admin_offre_index') }}" class="offer-cancel">
+                Annuler
+            </a>
+        </div>
+
+        {{ form_end(form) }}
+
+    </div>
+</div>
+{% endblock %}
